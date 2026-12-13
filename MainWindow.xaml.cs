@@ -61,7 +61,7 @@ public partial class MainWindow : Window
         _guide.Load(dataDir);
         _renderer = new LineRenderer();
         _zoneMapRenderer = new ZoneMapRenderer();
-        _zoneMapRenderer.Load(dataDir);
+        _zoneMapRenderer.Load(dataDir, Path.Combine(assetsDir, "zone_maps"));
         _milestoneService = new MilestoneService();
         _milestoneService.Load(dataDir);
 
@@ -387,7 +387,7 @@ public partial class MainWindow : Window
         // Render toggleable zone layout mini-map
         if (_settings.ShowZoneMap)
         {
-            ZoneMapHost.Content = _zoneMapRenderer.RenderZoneMap(page, Width);
+            ZoneMapHost.Content = _zoneMapRenderer.RenderZoneMap(page, _logWatcher.State.AreaId, Width, RenderCurrentStep);
             ZoneMapHost.Visibility = Visibility.Visible;
             MapToggleBtn.Content = "Map ✓";
         }

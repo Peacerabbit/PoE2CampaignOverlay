@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Reflection;
 using Microsoft.Win32;
 
@@ -30,6 +31,7 @@ public static class InstallerService
             ("PoE2CampaignOverlay.Assets.data.quest_map_poe2.json", Path.Combine("Assets", "data", "quest_map_poe2.json")),
             ("PoE2CampaignOverlay.Assets.data.zone_layouts_poe2.json", Path.Combine("Assets", "data", "zone_layouts_poe2.json")),
             ("PoE2CampaignOverlay.Assets.data.level_milestones_poe2.json", Path.Combine("Assets", "data", "level_milestones_poe2.json")),
+            ("PoE2CampaignOverlay.Assets.data.zone_maps.zip", Path.Combine("Assets", "data", "zone_maps.zip")),
             ("PoE2CampaignOverlay.Assets.app.ico", Path.Combine("Assets", "app.ico"))
         };
 
@@ -45,6 +47,19 @@ public static class InstallerService
             if (stream == null) continue;
             using var fs = File.Create(fullPath);
             stream.CopyTo(fs);
+        }
+
+        // Unpack zone_maps.zip once into Assets/zone_maps/
+        string zipPath = Path.Combine(targetBaseDir, "Assets", "data", "zone_maps.zip");
+        string mapsDir = Path.Combine(targetBaseDir, "Assets", "zone_maps");
+        if (File.Exists(zipPath) && !File.Exists(Path.Combine(mapsDir, "explanation.jpg")))
+        {
+            try
+            {
+                Directory.CreateDirectory(mapsDir);
+                ZipFile.ExtractToDirectory(zipPath, mapsDir, overwriteFiles: true);
+            }
+            catch { }
         }
     }
 
@@ -81,7 +96,7 @@ public static class InstallerService
         // Register Windows Uninstall entry (per-user HKCU, no admin required)
         using var key = Registry.CurrentUser.CreateSubKey(UninstallRegPath);
         key.SetValue("DisplayName", AppName);
-        key.SetValue("DisplayVersion", "1.1.0");
+        key.SetValue("DisplayVersion", "1.2.0");
         key.SetValue("Publisher", "PoE2 Campaign Overlay");
         key.SetValue("InstallLocation", installDir);
         key.SetValue("DisplayIcon", iconPath);
