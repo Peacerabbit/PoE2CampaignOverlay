@@ -18,6 +18,7 @@ public partial class MapZoomWindow : Window
     private readonly List<string> _allFiles;
     private readonly string _mapsDir;
     private readonly string _hint;
+    private readonly Func<string, BitmapImage?>? _styledLoader;
 
     private readonly HashSet<string> _excludedVariants = new(StringComparer.OrdinalIgnoreCase);
     private string? _selectedVariant;
@@ -26,7 +27,7 @@ public partial class MapZoomWindow : Window
     private bool _flipH;
     private bool _flipV;
 
-    public MapZoomWindow(string zoneTitle, List<string> allFiles, string mapsDir, string hint, string? initialSelectedVariant = null)
+    public MapZoomWindow(string zoneTitle, List<string> allFiles, string mapsDir, string hint, string? initialSelectedVariant = null, Func<string, BitmapImage?>? styledLoader = null)
     {
         InitializeComponent();
         _zoneTitle = zoneTitle;
@@ -34,6 +35,7 @@ public partial class MapZoomWindow : Window
         _mapsDir = mapsDir;
         _hint = hint;
         _selectedVariant = initialSelectedVariant;
+        _styledLoader = styledLoader;
 
         TitleText.Text = $"🗺 {zoneTitle} – Nagyított térkép";
         HintText.Text = string.IsNullOrWhiteSpace(hint)
@@ -135,12 +137,16 @@ public partial class MapZoomWindow : Window
     private void AddImageTile(string filePath, string variant, double w, double h, bool allowTransform)
     {
         if (!File.Exists(filePath)) return;
-        var bmp = new BitmapImage();
-        bmp.BeginInit();
-        bmp.UriSource = new Uri(filePath, UriKind.Absolute);
-        bmp.CacheOption = BitmapCacheOption.OnLoad;
-        bmp.EndInit();
-        bmp.Freeze();
+        BitmapImage? bmp = allowTransform && _styledLoader != null ? _styledLoader(filePath) : null;
+        if (bmp == null)
+        {
+            bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.UriSource = new Uri(filePath, UriKind.Absolute);
+            bmp.CacheOption = BitmapCacheOption.OnLoad;
+            bmp.EndInit();
+            bmp.Freeze();
+        }
 
         var img = new Image
         {

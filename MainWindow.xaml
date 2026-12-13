@@ -145,6 +145,11 @@
                                         Content="↻"
                                         ToolTip="Szinkronizálás a jelenlegi zónához (F5)"
                                         Click="SyncButton_Click"/>
+                                <Button x:Name="CheckUpdateIconBtn"
+                                        Style="{StaticResource PoeIconButtonStyle}"
+                                        Content="⬇"
+                                        ToolTip="Frissítés ellenőrzése GitHubról (újraindítás nélkül)"
+                                        Click="CheckUpdateButton_Click"/>
                                 <Button x:Name="LockIconBtn"
                                         Style="{StaticResource PoeIconButtonStyle}"
                                         Content="🔓"

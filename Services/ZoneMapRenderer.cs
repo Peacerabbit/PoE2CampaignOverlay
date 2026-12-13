@@ -1,4 +1,7 @@
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows;
@@ -50,11 +53,14 @@ public class ZoneMapRenderer
 {
     private readonly Dictionary<string, ZoneLayoutData> _layouts = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, List<string>> _zoneImages = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, BitmapImage> _bmpCache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, BitmapImage> _styledBmpCache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly MapLayoutMatcherService _matcher = new();
 
     private string _mapsDir = string.Empty;
     private string _lastAreaId = string.Empty;
     private string? _selectedVariantPrefix;
+    private bool _manualSelection;
+    private LayoutAutoMatchResult? _lastAutoMatch;
     private readonly HashSet<string> _excludedVariants = new(StringComparer.OrdinalIgnoreCase);
     private bool _showLegend;
     private bool _showZoneClue;
@@ -112,9 +118,59 @@ public class ZoneMapRenderer
         }
     }
 
+    public bool HasMultipleLayoutsForArea(string areaKey)
+    {
+        if (string.IsNullOrEmpty(areaKey) || !_zoneImages.TryGetValue(areaKey, out var files))
+            return false;
+        return GetTopLevelVariants(files).Count >= 2;
+    }
+
+    /// <summary>
+    /// Runs live corner-minimap wall-edge matching against the current zone's layouts.
+    /// Returns true if the UI should refresh (new best match or lock-in achieved).
+    /// </summary>
+    public bool TryRunAutoLayoutMatch(string areaKey, bool forceRescan = false)
+    {
+        if (string.IsNullOrEmpty(areaKey) || !_zoneImages.TryGetValue(areaKey, out var allFiles))
+            return false;
+
+        if (_manualSelection && !forceRescan)
+            return false;
+
+        if (forceRescan)
+        {
+            _manualSelection = false;
+            _selectedVariantPrefix = null;
+            _matcher.ForceResetVotes();
+        }
+
+        var candidates = GetTopLevelVariants(allFiles)
+            .Where(f => !_excludedVariants.Contains(GetVariantPart(f)))
+            .ToList();
+
+        if (candidates.Count < 2)
+            return false;
+
+        var res = _matcher.MatchLiveMinimap(areaKey, candidates);
+        if (res == null)
+            return false;
+
+        bool changed = _lastAutoMatch?.BestVariant != res.BestVariant ||
+                       _lastAutoMatch?.IsLocked != res.IsLocked ||
+                       Math.Abs((_lastAutoMatch?.ConfidencePercent ?? 0) - res.ConfidencePercent) >= 5;
+
+        _lastAutoMatch = res;
+        if (res.IsLocked && string.IsNullOrEmpty(_selectedVariantPrefix))
+        {
+            _selectedVariantPrefix = res.BestVariant;
+            changed = true;
+        }
+
+        return changed;
+    }
+
     public UIElement RenderZoneMap(GuidePage page, string activeClientAreaId, double panelWidth, Action onRefreshRequested)
     {
-        // Prefer the actual live Client.txt zone if it has real layout images (e.g. Mausoleum g1_8 / Tomb g1_9)
         string areaKey = (!string.IsNullOrEmpty(activeClientAreaId) && _zoneImages.ContainsKey(activeClientAreaId))
             ? activeClientAreaId
             : page.AreaId;
@@ -123,9 +179,12 @@ public class ZoneMapRenderer
         {
             _lastAreaId = areaKey;
             _selectedVariantPrefix = null;
+            _manualSelection = false;
+            _lastAutoMatch = null;
             _excludedVariants.Clear();
             _showLegend = false;
             _showZoneClue = false;
+            _matcher.ResetZoneVotes(areaKey);
         }
 
         if (_zoneImages.TryGetValue(areaKey, out var allFiles) && allFiles.Count > 0)
@@ -144,18 +203,14 @@ public class ZoneMapRenderer
         List<string> displayFiles;
         if (string.IsNullOrEmpty(_selectedVariantPrefix))
         {
-            displayFiles = allFiles.Where(f =>
-            {
-                string variant = GetVariantPart(f);
-                return !variant.Contains('_') &&
-                       !variant.Equals("x", StringComparison.OrdinalIgnoreCase) &&
-                       !_excludedVariants.Contains(variant);
-            }).ToList();
+            displayFiles = GetTopLevelVariants(allFiles)
+                .Where(f => !_excludedVariants.Contains(GetVariantPart(f)))
+                .ToList();
 
             if (displayFiles.Count == 0)
             {
                 _excludedVariants.Clear();
-                displayFiles = allFiles.Where(f => !GetVariantPart(f).Contains('_') && !GetVariantPart(f).Equals("x", StringComparison.OrdinalIgnoreCase)).ToList();
+                displayFiles = GetTopLevelVariants(allFiles);
                 if (displayFiles.Count == 0) displayFiles = allFiles.Take(4).ToList();
             }
         }
@@ -169,35 +224,76 @@ public class ZoneMapRenderer
                        !_excludedVariants.Contains(v);
             }).ToList();
 
-            if (subVariants.Count > 0)
-            {
-                displayFiles = subVariants;
-            }
-            else
-            {
-                displayFiles = allFiles.Where(f =>
-                    GetVariantPart(f).Equals(_selectedVariantPrefix, StringComparison.OrdinalIgnoreCase)).ToList();
-                if (displayFiles.Count == 0) displayFiles = allFiles.Take(3).ToList();
-            }
+            displayFiles = subVariants.Count > 0
+                ? subVariants
+                : allFiles.Where(f => GetVariantPart(f).Equals(_selectedVariantPrefix, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            if (displayFiles.Count == 0) displayFiles = allFiles.Take(3).ToList();
         }
 
-        // Top mini toolbar: Zoom + Legend + Zone Clue + Reset
+        // Compass Direction Banner when a single layout is locked/selected OR auto-match has a leading candidate
+        LayoutTemplateInfo? activeTpl = null;
+        if (displayFiles.Count == 1)
+            activeTpl = _matcher.GetOrAnalyzeTemplate(displayFiles[0]);
+        else if (_lastAutoMatch?.BestTemplate != null)
+            activeTpl = _lastAutoMatch.BestTemplate;
+
+        if (activeTpl != null && (activeTpl.HasEntrance || activeTpl.HasExit))
+        {
+            string autoTag = _lastAutoMatch != null && _lastAutoMatch.BestVariant == activeTpl.Variant
+                ? (_lastAutoMatch.IsLocked ? $"Auto {_lastAutoMatch.ConfidencePercent}% ✓" : $"Tipp {_lastAutoMatch.ConfidencePercent}%")
+                : $"Layout #{activeTpl.Variant}";
+
+            string entStr = activeTpl.HasEntrance ? $"Bejárat: {activeTpl.EntranceCorner}" : "";
+            string dirStr = activeTpl.HasExit ? $"Irány: {activeTpl.ExitDirectionArrow} {activeTpl.ExitDirectionName}" : "";
+            string summary = string.Join("  •  ", new[] { autoTag, entStr, dirStr }.Where(s => !string.IsNullOrEmpty(s)));
+
+            outer.Children.Add(new Border
+            {
+                Background = Freeze(Color.FromArgb(0xCC, 0x16, 0x26, 0x2E)),
+                BorderBrush = Freeze(Color.FromRgb(0x4A, 0xA8, 0xC8)),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(3),
+                Padding = new Thickness(8, 4, 8, 4),
+                Margin = new Thickness(0, 0, 0, 5),
+                Child = new TextBlock
+                {
+                    Text = $"🧭 {summary}",
+                    Foreground = Freeze(Color.FromRgb(0xB8, 0xF0, 0xFF)),
+                    FontSize = 11.5,
+                    FontWeight = FontWeights.Bold,
+                    TextTrimming = TextTrimming.CharacterEllipsis
+                }
+            });
+        }
+
+        // Top mini toolbar: Auto Scan + Zoom + Legend + Zone Clue + Reset
         var header = new DockPanel { Margin = new Thickness(0, 0, 0, 5) };
 
         var zoomBtn = MakeSmallBtn("🔍 Nagyítás", () =>
         {
             string hintText = _layouts.TryGetValue(areaKey, out var h) ? h.Hint : string.Empty;
-            if (_zoomWindow != null)
-            {
-                try { _zoomWindow.Close(); } catch { }
-            }
-            _zoomWindow = new MapZoomWindow(zoneTitle, allFiles, _mapsDir, hintText, _selectedVariantPrefix);
+            if (_zoomWindow != null) { try { _zoomWindow.Close(); } catch { } }
+            _zoomWindow = new MapZoomWindow(zoneTitle, allFiles, _mapsDir, hintText, _selectedVariantPrefix, LoadStyledTacticalBitmap);
             _zoomWindow.Closed += (_, _) => _zoomWindow = null;
             _zoomWindow.Show();
         });
         zoomBtn.Margin = new Thickness(4, 0, 0, 0);
         DockPanel.SetDock(zoomBtn, Dock.Right);
         header.Children.Add(zoomBtn);
+
+        if (GetTopLevelVariants(allFiles).Count >= 2)
+        {
+            var autoBtn = MakeSmallBtn("⚡ Auto", () =>
+            {
+                TryRunAutoLayoutMatch(areaKey, forceRescan: true);
+                onRefreshRequested();
+            });
+            autoBtn.ToolTip = "Automatikus layout felismerés a PoE2 minimap alapján";
+            autoBtn.Margin = new Thickness(4, 0, 0, 0);
+            DockPanel.SetDock(autoBtn, Dock.Right);
+            header.Children.Add(autoBtn);
+        }
 
         var legendBtn = MakeSmallBtn(_showLegend ? "Térkép" : "?", () =>
         {
@@ -218,7 +314,6 @@ public class ZoneMapRenderer
                 _showLegend = false;
                 onRefreshRequested();
             });
-            clueBtn.ToolTip = "Zóna-specifikus jelmagyarázat";
             clueBtn.Margin = new Thickness(4, 0, 0, 0);
             DockPanel.SetDock(clueBtn, Dock.Right);
             header.Children.Add(clueBtn);
@@ -226,12 +321,15 @@ public class ZoneMapRenderer
 
         if (!string.IsNullOrEmpty(_selectedVariantPrefix) || _excludedVariants.Count > 0)
         {
-            var resetBtn = MakeSmallBtn("↺ Összes", () =>
+            var resetBtn = MakeSmallBtn("↺", () =>
             {
                 _selectedVariantPrefix = null;
+                _manualSelection = false;
                 _excludedVariants.Clear();
+                _matcher.ForceResetVotes();
                 onRefreshRequested();
             });
+            resetBtn.ToolTip = "Összes layout visszaállítása";
             resetBtn.Margin = new Thickness(4, 0, 0, 0);
             DockPanel.SetDock(resetBtn, Dock.Right);
             header.Children.Add(resetBtn);
@@ -241,7 +339,7 @@ public class ZoneMapRenderer
         {
             Text = string.IsNullOrEmpty(_selectedVariantPrefix)
                 ? $"🗺 Layoutok ({displayFiles.Count}) • Bal: nagyít • Jobb: kizár"
-                : $"🗺 Layout #{_selectedVariantPrefix} (Jobb klikk = kizárás)",
+                : $"🗺 Layout #{_selectedVariantPrefix}",
             Foreground = Freeze(Color.FromRgb(0xE6, 0xC8, 0x8B)),
             FontSize = 10.5,
             FontWeight = FontWeights.SemiBold,
@@ -255,7 +353,7 @@ public class ZoneMapRenderer
             string imgPath = _showZoneClue && zoneClueFile != null
                 ? zoneClueFile
                 : Path.Combine(_mapsDir, "explanation.jpg");
-            var specialBmp = LoadBitmap(imgPath);
+            var specialBmp = LoadRawBitmap(imgPath);
             if (specialBmp != null)
             {
                 outer.Children.Add(new Border
@@ -263,12 +361,7 @@ public class ZoneMapRenderer
                     BorderBrush = Freeze(Color.FromRgb(0x5E, 0x4B, 0x30)),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(3),
-                    Child = new Image
-                    {
-                        Source = specialBmp,
-                        MaxHeight = 200,
-                        Stretch = Stretch.Uniform
-                    }
+                    Child = new Image { Source = specialBmp, MaxHeight = 200, Stretch = Stretch.Uniform }
                 });
             }
         }
@@ -276,48 +369,81 @@ public class ZoneMapRenderer
         {
             double availW = Math.Max(260, panelWidth - 52);
             int cols = displayFiles.Count == 1 ? 1 : (displayFiles.Count == 2 ? 2 : 3);
-            double tileW = displayFiles.Count == 1 ? Math.Min(320, availW) : Math.Floor((availW - (cols - 1) * 6) / cols);
-            double tileH = displayFiles.Count == 1 ? 265 : 150;
+            double tileW = displayFiles.Count == 1 ? Math.Min(330, availW) : Math.Floor((availW - (cols - 1) * 6) / cols);
+            double tileH = displayFiles.Count == 1 ? 265 : 162;
 
             var wrap = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Center };
             foreach (var file in displayFiles.Take(6))
             {
-                var bmp = LoadBitmap(file);
+                var bmp = LoadStyledTacticalBitmap(file);
                 if (bmp == null) continue;
 
                 string variant = GetVariantPart(file);
+                var tpl = _matcher.GetOrAnalyzeTemplate(file);
+                bool isBestAuto = _lastAutoMatch != null && _lastAutoMatch.BestVariant.Equals(variant, StringComparison.OrdinalIgnoreCase);
+
+                var tileGrid = new Grid();
+                tileGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+                tileGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
                 var img = new Image
                 {
                     Source = bmp,
-                    Width = tileW - 4,
-                    Height = tileH - 4,
-                    Stretch = Stretch.Uniform
+                    Stretch = Stretch.Uniform,
+                    Margin = new Thickness(3)
                 };
                 RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+                Grid.SetRow(img, 0);
+                tileGrid.Children.Add(img);
+
+                // Clean tactical caption bar at bottom of each map card
+                string cap = $"#{variant}";
+                if (tpl.HasEntrance) cap += $" • {tpl.EntranceCorner.Split(' ')[0]}";
+                if (tpl.HasExit) cap += $" → {tpl.ExitDirectionArrow}";
+                if (isBestAuto && displayFiles.Count > 1) cap += $" ({_lastAutoMatch!.ConfidencePercent}%)";
+
+                var captionBar = new Border
+                {
+                    Background = Freeze(isBestAuto ? Color.FromRgb(0x1B, 0x35, 0x40) : Color.FromRgb(0x18, 0x15, 0x1E)),
+                    Padding = new Thickness(4, 2, 4, 2),
+                    Child = new TextBlock
+                    {
+                        Text = cap,
+                        Foreground = Freeze(isBestAuto ? Color.FromRgb(0x9E, 0xF0, 0xFF) : Color.FromRgb(0xD8, 0xC8, 0xA8)),
+                        FontSize = 10,
+                        FontWeight = FontWeights.SemiBold,
+                        HorizontalAlignment = HorizontalAlignment.Center
+                    }
+                };
+                Grid.SetRow(captionBar, 1);
+                tileGrid.Children.Add(captionBar);
 
                 var tile = new Border
                 {
                     Width = tileW,
                     Height = tileH,
                     Margin = new Thickness(3),
-                    Background = Freeze(Color.FromRgb(0x09, 0x08, 0x0C)),
-                    BorderBrush = Freeze(Color.FromRgb(0x6B, 0x56, 0x36)),
-                    BorderThickness = new Thickness(1),
-                    CornerRadius = new CornerRadius(3),
+                    Background = Freeze(Color.FromRgb(0x11, 0x0F, 0x17)),
+                    BorderBrush = Freeze(isBestAuto ? Color.FromRgb(0x4A, 0xC8, 0xE8) : Color.FromRgb(0x6B, 0x56, 0x36)),
+                    BorderThickness = new Thickness(isBestAuto ? 1.5 : 1),
+                    CornerRadius = new CornerRadius(4),
+                    ClipToBounds = true,
                     Cursor = System.Windows.Input.Cursors.Hand,
-                    ToolTip = $"Layout #{variant} • Bal klikk: kiválasztás/nagyítás • Jobb klikk: kizárás",
-                    Child = img
+                    ToolTip = $"Layout #{variant} • Bal klikk: kiválasztás • Jobb klikk: kizárás",
+                    Child = tileGrid
                 };
 
                 tile.MouseLeftButtonDown += (_, _) =>
                 {
+                    _manualSelection = true;
                     _selectedVariantPrefix = (_selectedVariantPrefix == variant) ? null : variant;
+                    if (_selectedVariantPrefix == null) _manualSelection = false;
                     onRefreshRequested();
                 };
                 tile.MouseRightButtonDown += (_, _) =>
                 {
                     _excludedVariants.Add(variant);
-                    if (_selectedVariantPrefix == variant) _selectedVariantPrefix = null;
+                    if (_selectedVariantPrefix == variant) { _selectedVariantPrefix = null; _manualSelection = false; }
                     onRefreshRequested();
                 };
 
@@ -340,14 +466,119 @@ public class ZoneMapRenderer
 
         return new Border
         {
-            Background = Freeze(Color.FromArgb(0x66, 0x15, 0x12, 0x1A)),
-            BorderBrush = Freeze(Color.FromRgb(0x5E, 0x4B, 0x30)),
+            Background = Freeze(Color.FromArgb(0x70, 0x14, 0x11, 0x19)),
+            BorderBrush = Freeze(Color.FromRgb(0x6B, 0x56, 0x36)),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(4),
             Padding = new Thickness(6),
             Margin = new Thickness(0, 2, 0, 7),
             Child = outer
         };
+    }
+
+    /// <summary>
+    /// Crops off the harsh orange outer border and restyles the raw black/white JPG into a sleek
+    /// dark-obsidian tactical map with glowing cyan-ivory walls while keeping POI icons vivid.
+    /// </summary>
+    public BitmapImage? LoadStyledTacticalBitmap(string filePath)
+    {
+        if (!File.Exists(filePath)) return null;
+        if (_styledBmpCache.TryGetValue(filePath, out var cached)) return cached;
+
+        try
+        {
+            using var orig = new Bitmap(filePath);
+            int crop = Math.Max(5, Math.Min(orig.Width, orig.Height) / 55);
+            int cw = Math.Max(16, orig.Width - crop * 2);
+            int ch = Math.Max(16, orig.Height - crop * 2);
+
+            using var styled = new Bitmap(cw, ch, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(styled))
+            {
+                g.DrawImage(orig, new System.Drawing.Rectangle(0, 0, cw, ch), new System.Drawing.Rectangle(crop, crop, cw, ch), GraphicsUnit.Pixel);
+            }
+
+            var rect = new System.Drawing.Rectangle(0, 0, cw, ch);
+            var data = styled.LockBits(rect, ImageLockMode.ReadWrite, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            try
+            {
+                int bytes = Math.Abs(data.Stride) * ch;
+                byte[] buf = new byte[bytes];
+                Marshal.Copy(data.Scan0, buf, 0, bytes);
+
+                for (int i = 0; i < bytes; i += 4)
+                {
+                    byte b = buf[i];
+                    byte gVal = buf[i + 1];
+                    byte r = buf[i + 2];
+
+                    // Deep obsidian background instead of flat pitch black
+                    if (r < 14 && gVal < 14 && b < 14)
+                    {
+                        buf[i] = 0x19;     // B
+                        buf[i + 1] = 0x11; // G
+                        buf[i + 2] = 0x14; // R
+                    }
+                    // Tactical cyan-ivory glow on pure white minimap wall outlines
+                    else if (r > 205 && gVal > 205 && b > 205)
+                    {
+                        buf[i] = 0xFF;     // B
+                        buf[i + 1] = 0xEC; // G
+                        buf[i + 2] = 0xBD; // R
+                    }
+                }
+
+                Marshal.Copy(buf, 0, data.Scan0, bytes);
+            }
+            finally
+            {
+                styled.UnlockBits(data);
+            }
+
+            using var ms = new MemoryStream();
+            styled.Save(ms, ImageFormat.Png);
+            ms.Position = 0;
+
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.StreamSource = ms;
+            bmp.CacheOption = BitmapCacheOption.OnLoad;
+            bmp.EndInit();
+            bmp.Freeze();
+
+            _styledBmpCache[filePath] = bmp;
+            return bmp;
+        }
+        catch
+        {
+            return LoadRawBitmap(filePath);
+        }
+    }
+
+    private static BitmapImage? LoadRawBitmap(string filePath)
+    {
+        if (!File.Exists(filePath)) return null;
+        try
+        {
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.UriSource = new Uri(filePath, UriKind.Absolute);
+            bmp.CacheOption = BitmapCacheOption.OnLoad;
+            bmp.EndInit();
+            bmp.Freeze();
+            return bmp;
+        }
+        catch { return null; }
+    }
+
+    private static List<string> GetTopLevelVariants(List<string> allFiles)
+    {
+        var list = allFiles.Where(f =>
+        {
+            string v = GetVariantPart(f);
+            return !v.Contains('_') && !v.Equals("x", StringComparison.OrdinalIgnoreCase);
+        }).ToList();
+        return list.Count > 0 ? list : allFiles.Take(4).ToList();
     }
 
     private UIElement RenderSchematicFallback(GuidePage page, string areaKey, double panelWidth)
@@ -360,12 +591,9 @@ public class ZoneMapRenderer
             : BuildDynamicFallbackLayout(page);
 
         var outerStack = new StackPanel();
-
         var canvas = new Canvas
         {
-            Width = canvasW,
-            Height = canvasH,
-            ClipToBounds = true,
+            Width = canvasW, Height = canvasH, ClipToBounds = true,
             Background = Freeze(Color.FromRgb(0x11, 0x0F, 0x16))
         };
 
@@ -392,63 +620,33 @@ public class ZoneMapRenderer
 
         foreach (var node in layout.Nodes)
         {
-            double px = node.X * canvasW;
-            double py = node.Y * canvasH;
+            double px = node.X * canvasW, py = node.Y * canvasH;
             var (fill, textBrush, symbol) = GetNodeVisual(node.Type);
 
             var dot = new Border
             {
-                Width = 16, Height = 16,
-                CornerRadius = new CornerRadius(8),
-                Background = fill,
-                BorderBrush = Freeze(Color.FromRgb(0xF5, 0xEE, 0xDC)),
-                BorderThickness = new Thickness(1),
-                Child = new TextBlock
-                {
-                    Text = symbol,
-                    Foreground = Freeze(Color.FromRgb(0x0D, 0x0B, 0x10)),
-                    FontSize = 9, FontWeight = FontWeights.Bold,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center
-                }
+                Width = 16, Height = 16, CornerRadius = new CornerRadius(8),
+                Background = fill, BorderBrush = Freeze(Color.FromRgb(0xF5, 0xEE, 0xDC)), BorderThickness = new Thickness(1),
+                Child = new TextBlock { Text = symbol, Foreground = Freeze(Color.FromRgb(0x0D, 0x0B, 0x10)), FontSize = 9, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
             };
-            Canvas.SetLeft(dot, px - 8);
-            Canvas.SetTop(dot, py - 8);
+            Canvas.SetLeft(dot, px - 8); Canvas.SetTop(dot, py - 8);
             canvas.Children.Add(dot);
 
             var lbl = new Border
             {
-                Background = LabelBgBrush,
-                CornerRadius = new CornerRadius(2),
-                Padding = new Thickness(4, 1, 4, 1),
+                Background = LabelBgBrush, CornerRadius = new CornerRadius(2), Padding = new Thickness(4, 1, 4, 1),
                 Child = new TextBlock { Text = node.Label, Foreground = textBrush, FontSize = 10, FontWeight = FontWeights.SemiBold }
             };
-            double lblX = node.X > 0.72 ? px - 92 : (node.X < 0.22 ? px + 10 : px - 34);
-            double lblY = node.Y > 0.74 ? py - 24 : py + 10;
-            Canvas.SetLeft(lbl, Math.Clamp(lblX, 4, canvasW - 108));
-            Canvas.SetTop(lbl, Math.Clamp(lblY, 4, canvasH - 18));
+            Canvas.SetLeft(lbl, Math.Clamp(node.X > 0.72 ? px - 92 : (node.X < 0.22 ? px + 10 : px - 34), 4, canvasW - 108));
+            Canvas.SetTop(lbl, Math.Clamp(node.Y > 0.74 ? py - 24 : py + 10, 4, canvasH - 18));
             canvas.Children.Add(lbl);
         }
 
-        outerStack.Children.Add(new Border
-        {
-            BorderBrush = Freeze(Color.FromRgb(0x5E, 0x4B, 0x30)),
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(4),
-            ClipToBounds = true,
-            Child = canvas
-        });
+        outerStack.Children.Add(new Border { BorderBrush = Freeze(Color.FromRgb(0x5E, 0x4B, 0x30)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(4), ClipToBounds = true, Child = canvas });
 
         if (!string.IsNullOrWhiteSpace(layout.Hint))
         {
-            outerStack.Children.Add(new TextBlock
-            {
-                Text = $"💡 {layout.Hint}",
-                Foreground = HintBrush,
-                FontSize = 11,
-                TextWrapping = TextWrapping.Wrap,
-                Margin = new Thickness(2, 4, 2, 0)
-            });
+            outerStack.Children.Add(new TextBlock { Text = $"💡 {layout.Hint}", Foreground = HintBrush, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 4, 2, 0) });
         }
 
         return new Border
@@ -461,28 +659,6 @@ public class ZoneMapRenderer
             Margin = new Thickness(0, 2, 0, 7),
             Child = outerStack
         };
-    }
-
-    private BitmapImage? LoadBitmap(string filePath)
-    {
-        if (!File.Exists(filePath)) return null;
-        if (_bmpCache.TryGetValue(filePath, out var cached)) return cached;
-
-        try
-        {
-            var bmp = new BitmapImage();
-            bmp.BeginInit();
-            bmp.UriSource = new Uri(filePath, UriKind.Absolute);
-            bmp.CacheOption = BitmapCacheOption.OnLoad;
-            bmp.EndInit();
-            bmp.Freeze();
-            _bmpCache[filePath] = bmp;
-            return bmp;
-        }
-        catch
-        {
-            return null;
-        }
     }
 
     private static string GetVariantPart(string filePath)

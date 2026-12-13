@@ -37,6 +37,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _uiTimer;
     private readonly DispatcherTimer _poeDetectTimer;
     private readonly DispatcherTimer _updateCheckTimer;
+    private readonly DispatcherTimer _autoMapMatchTimer;
 
     private Forms.NotifyIcon? _trayIcon;
     private IntPtr _hwnd;
@@ -48,6 +49,7 @@ public partial class MainWindow : Window
     private UpdateInfo? _pendingUpdate;
     private LevelMilestone? _activeMilestone;
     private bool _isUpdating;
+    private bool _isMatchingMap;
 
     public MainWindow()
     {
@@ -78,7 +80,10 @@ public partial class MainWindow : Window
         _poeDetectTimer.Tick += PoeDetectTimer_Tick;
 
         _updateCheckTimer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(30) };
-        _updateCheckTimer.Tick += async (_, _) => await CheckForUpdatesAsync();
+        _updateCheckTimer.Tick += async (_, _) => await CheckForUpdatesAsync(manual: false);
+
+        _autoMapMatchTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1800) };
+        _autoMapMatchTimer.Tick += async (_, _) => await AutoMapMatchTickAsync();
 
         Loaded += MainWindow_Loaded;
         Closing += MainWindow_Closing;
@@ -122,7 +127,8 @@ public partial class MainWindow : Window
         _uiTimer.Start();
         _poeDetectTimer.Start();
         _updateCheckTimer.Start();
-        _ = CheckForUpdatesAsync();
+        _autoMapMatchTimer.Start();
+        _ = CheckForUpdatesAsync(manual: false);
     }
 
     private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
@@ -130,6 +136,7 @@ public partial class MainWindow : Window
         _uiTimer.Stop();
         _poeDetectTimer.Stop();
         _updateCheckTimer.Stop();
+        _autoMapMatchTimer.Stop();
         UnregisterHotkeys();
         _logWatcher.Dispose();
 
@@ -655,6 +662,7 @@ public partial class MainWindow : Window
     private void PrevButton_Click(object sender, RoutedEventArgs e) => StepPrevious();
     private void NextButton_Click(object sender, RoutedEventArgs e) => StepNext(manual: true);
     private void SyncButton_Click(object sender, RoutedEventArgs e) => SyncToCurrentZone();
+    private void CheckUpdateButton_Click(object sender, RoutedEventArgs e) => _ = CheckForUpdatesAsync(manual: true);
     private void MapToggleButton_Click(object sender, RoutedEventArgs e) => ToggleZoneMap();
     private void LockButton_Click(object sender, RoutedEventArgs e) => ToggleClickThrough();
 
@@ -723,14 +731,59 @@ public partial class MainWindow : Window
         UpdateTimerText();
     }
 
-    private async Task CheckForUpdatesAsync()
+    private async Task AutoMapMatchTickAsync()
     {
+        if (!_settings.ShowZoneMap || _isMatchingMap) return;
+        if (!PoeWindowService.IsPoeRunning()) return;
+        if (!PoeWindowService.IsPoeOrOverlayForeground(_hwnd)) return;
+        if (_guide.Pages.Count == 0) return;
+
+        var page = _guide.Pages[_guide.ClampIndex(_settings.CurrentStepIndex)];
+        string areaKey = (!string.IsNullOrEmpty(_logWatcher.State.AreaId) && _zoneMapRenderer.HasMultipleLayoutsForArea(_logWatcher.State.AreaId))
+            ? _logWatcher.State.AreaId
+            : page.AreaId;
+
+        if (!_zoneMapRenderer.HasMultipleLayoutsForArea(areaKey)) return;
+
+        _isMatchingMap = true;
+        try
+        {
+            bool changed = await Task.Run(() => _zoneMapRenderer.TryRunAutoLayoutMatch(areaKey));
+            if (changed) RenderCurrentStep();
+        }
+        finally
+        {
+            _isMatchingMap = false;
+        }
+    }
+
+    private async Task CheckForUpdatesAsync(bool manual)
+    {
+        if (manual)
+        {
+            LogStatusText.Text = "● Frissítés ellenőrzése...";
+            LogStatusText.Foreground = new SolidColorBrush(Color.FromRgb(0xE6, 0xC8, 0x8B));
+        }
+
         var update = await UpdateService.CheckForUpdateAsync();
-        if (update == null) return;
+        if (update == null)
+        {
+            if (manual)
+            {
+                LogStatusText.Text = $"● Naprakész (v{UpdateService.GetCurrentVersion()})";
+                LogStatusText.Foreground = new SolidColorBrush(Color.FromRgb(0x6B, 0xCB, 0x77));
+            }
+            return;
+        }
 
         _pendingUpdate = update;
         UpdateBannerText.Text = $"⬆ Új frissítés elérhető: {update.TagName} (jelenlegi: v{UpdateService.GetCurrentVersion()})";
         UpdateBanner.Visibility = Visibility.Visible;
+        if (manual)
+        {
+            LogStatusText.Text = $"● Új verzió: {update.TagName}";
+            LogStatusText.Foreground = new SolidColorBrush(Color.FromRgb(0x9B, 0xF6, 0xB5));
+        }
     }
 
     private async void UpdateNowButton_Click(object sender, RoutedEventArgs e)
