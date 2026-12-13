@@ -373,14 +373,34 @@ public partial class MainWindow : Window
         double trackWidth = Math.Max(100, Width - 50);
         ProgressFill.Width = trackWidth * ratio;
 
+        // Prominent Route Bar: Current quest map vs live player zone + Next destination
+        string liveAreaId = _logWatcher.State.AreaId;
+        bool isOnRightMap = string.IsNullOrEmpty(liveAreaId) ||
+                            liveAreaId.Equals(page.AreaId, StringComparison.OrdinalIgnoreCase) ||
+                            page.Steps.Any(s => s.ReferencedAreaIds.Contains(liveAreaId, StringComparer.OrdinalIgnoreCase));
+
+        if (isOnRightMap)
+        {
+            RouteCurrentText.Text = $"📍 Feladat map: {page.ZoneName}";
+            RouteCurrentText.Foreground = new SolidColorBrush(Color.FromRgb(0x9B, 0xF6, 0xB5));
+        }
+        else
+        {
+            string liveName = _guide.GetAreaDisplayName(liveAreaId);
+            RouteCurrentText.Text = $"⚠ Menj ide: {page.ZoneName} (most: {liveName})";
+            RouteCurrentText.Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0xB3, 0x47));
+        }
+
         if (!string.IsNullOrEmpty(page.TargetAreaId) && idx + 1 < _guide.Pages.Count)
         {
             var nextPage = _guide.Pages[idx + 1];
             string actPrefix = nextPage.Act != page.Act ? $"Act {nextPage.Act}: " : "";
+            RouteNextText.Text = $"➡ Következő: {actPrefix}{nextPage.ZoneName}";
             NextTargetText.Text = $"Auto-továbblépés: {actPrefix}{nextPage.ZoneName}";
         }
         else
         {
+            RouteNextText.Text = "➡ Endgame Atlas";
             NextTargetText.Text = "Kampány vége – irány az Endgame Atlas!";
         }
 
@@ -445,9 +465,14 @@ public partial class MainWindow : Window
                 bool isActiveSubZone = !string.IsNullOrEmpty(activeAreaId) &&
                                        step.ReferencedAreaIds.Contains(activeAreaId, StringComparer.OrdinalIgnoreCase);
 
+                string stepMapName = step.ReferencedAreaIds.Count > 0
+                    ? _guide.GetAreaDisplayName(step.ReferencedAreaIds[0])
+                    : page.ZoneName;
+
                 StepsContainer.Children.Add(_renderer.RenderStep(
                     step,
                     stepNumber: i + 1,
+                    stepMapName: stepMapName,
                     fontSize: _settings.FontSize,
                     showBossTips: _settings.ShowBossTips,
                     isActiveSubZone: isActiveSubZone,

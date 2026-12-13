@@ -176,6 +176,37 @@
                             </Rectangle.Fill>
                         </Rectangle>
 
+                        <!-- PROMINENT ROUTE BAR: WHERE THE QUESTS ARE & WHERE TO GO NEXT -->
+                        <Border Background="#CC1B1714"
+                                BorderBrush="#6B5636"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="8,5"
+                                Margin="0,0,0,7">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="RouteCurrentText"
+                                           Grid.Column="0"
+                                           Text="📍 Map: The Grelwood"
+                                           Foreground="#F2ECE0"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="RouteNextText"
+                                           Grid.Column="1"
+                                           Text="➡ Következő: The Red Vale"
+                                           Foreground="#FFE28A"
+                                           FontSize="12"
+                                           FontWeight="Bold"
+                                           Margin="10,0,0,0"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+
                         <!-- LEVELING MILESTONE REMINDER BANNER (Weapon tiers / Gems / Flasks) -->
                         <Border x:Name="MilestoneBanner"
                                 Visibility="Collapsed"

@@ -162,23 +162,26 @@ public class CampaignGuideService
         if (enteringSubZoneOfCurrent)
             return (null, completed);
 
-        // 3. Direct next page match
+        // 3. Direct next page match (never skips any quest/zone!)
         if (!string.IsNullOrEmpty(current.TargetAreaId) &&
             enteredAreaId.Equals(current.TargetAreaId, StringComparison.OrdinalIgnoreCase))
         {
             return (GetNextStepIndex(currentIndex), completed);
         }
 
-        // 4. Forward scan (up to 5 pages ahead) for non-town zones so skipping a town visit never stalls tracking
-        bool isTown = enteredAreaId.Contains("_town", StringComparison.OrdinalIgnoreCase) ||
-                      enteredAreaId.StartsWith("hideout", StringComparison.OrdinalIgnoreCase);
-        if (!isTown)
+        // 4. Only allow skipping 1 intermediate TOWN page (e.g. player skipped an optional town return
+        //    and went straight to the next combat zone). NEVER skip over a combat/quest zone!
+        if (currentIndex + 2 < Pages.Count)
         {
-            int maxLookahead = Math.Min(Pages.Count - 1, currentIndex + 5);
-            for (int i = currentIndex + 1; i <= maxLookahead; i++)
+            var immediateNext = Pages[currentIndex + 1];
+            var afterTown = Pages[currentIndex + 2];
+            bool nextIsTown = immediateNext.AreaId.Contains("_town", StringComparison.OrdinalIgnoreCase);
+            bool targetIsNonTown = !afterTown.AreaId.Contains("_town", StringComparison.OrdinalIgnoreCase);
+
+            if (nextIsTown && targetIsNonTown &&
+                afterTown.AreaId.Equals(enteredAreaId, StringComparison.OrdinalIgnoreCase))
             {
-                if (Pages[i].AreaId.Equals(enteredAreaId, StringComparison.OrdinalIgnoreCase))
-                    return (i, completed);
+                return (currentIndex + 2, completed);
             }
         }
 

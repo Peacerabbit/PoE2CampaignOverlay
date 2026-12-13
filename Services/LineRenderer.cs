@@ -25,6 +25,7 @@ public class LineRenderer
     public UIElement RenderStep(
         GuideStepItem step,
         int stepNumber,
+        string stepMapName,
         double fontSize,
         bool showBossTips,
         bool isActiveSubZone,
@@ -101,6 +102,29 @@ public class LineRenderer
             }
         };
         tb.Inlines.Add(new InlineUIContainer(badgePill) { BaselineAlignment = BaselineAlignment.Center });
+
+        // Always show which map this quest step belongs to
+        if (!string.IsNullOrWhiteSpace(stepMapName))
+        {
+            var mapPill = new Border
+            {
+                Background = Freeze(Color.FromRgb(0x23, 0x1D, 0x13)),
+                BorderBrush = Freeze(Color.FromRgb(0x8F, 0x73, 0x47)),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(3),
+                Padding = new Thickness(5, 1, 5, 1),
+                Margin = new Thickness(0, 0, 7, -1),
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = new TextBlock
+                {
+                    Text = $"📍 {stepMapName}",
+                    Foreground = Freeze(Color.FromRgb(0xFE, 0xC8, 0x7A)),
+                    FontSize = Math.Max(9.5, fontSize - 3.5),
+                    FontWeight = FontWeights.SemiBold
+                }
+            };
+            tb.Inlines.Add(new InlineUIContainer(mapPill) { BaselineAlignment = BaselineAlignment.Center });
+        }
 
         tb.Inlines.Add(new Run(step.Text));
 
