@@ -9,7 +9,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>PoE2CampaignOverlay</AssemblyName>
     <RootNamespace>PoE2CampaignOverlay</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -20,6 +20,8 @@
     <EmbeddedResource Include="Assets\data\guide_poe2source.json" LogicalName="PoE2CampaignOverlay.Assets.data.guide_poe2source.json" />
     <EmbeddedResource Include="Assets\data\areas_poe2.json" LogicalName="PoE2CampaignOverlay.Assets.data.areas_poe2.json" />
     <EmbeddedResource Include="Assets\data\quest_map_poe2.json" LogicalName="PoE2CampaignOverlay.Assets.data.quest_map_poe2.json" />
+    <EmbeddedResource Include="Assets\data\zone_layouts_poe2.json" LogicalName="PoE2CampaignOverlay.Assets.data.zone_layouts_poe2.json" />
+    <EmbeddedResource Include="Assets\data\level_milestones_poe2.json" LogicalName="PoE2CampaignOverlay.Assets.data.level_milestones_poe2.json" />
     <EmbeddedResource Include="Assets\app.ico" LogicalName="PoE2CampaignOverlay.Assets.app.ico" />
   </ItemGroup>
 

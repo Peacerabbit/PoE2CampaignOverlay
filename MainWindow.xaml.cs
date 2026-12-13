@@ -18,16 +18,20 @@ public partial class MainWindow : Window
     private const int HOTKEY_NEXT = 9003;   // F4
     private const int HOTKEY_SYNC = 9004;   // F5
     private const int HOTKEY_LOCK = 9005;   // F6
+    private const int HOTKEY_MAP = 9006;    // F7
 
     private const uint VK_F2 = 0x71;
     private const uint VK_F3 = 0x72;
     private const uint VK_F4 = 0x73;
     private const uint VK_F5 = 0x74;
     private const uint VK_F6 = 0x75;
+    private const uint VK_F7 = 0x76;
 
     private readonly AppSettings _settings;
     private readonly CampaignGuideService _guide;
     private readonly LineRenderer _renderer;
+    private readonly ZoneMapRenderer _zoneMapRenderer;
+    private readonly MilestoneService _milestoneService;
     private readonly ClientLogWatcher _logWatcher;
 
     private readonly DispatcherTimer _uiTimer;
@@ -42,6 +46,7 @@ public partial class MainWindow : Window
     private bool _userHidden;
     private bool _timerPaused;
     private UpdateInfo? _pendingUpdate;
+    private LevelMilestone? _activeMilestone;
     private bool _isUpdating;
 
     public MainWindow()
@@ -52,8 +57,13 @@ public partial class MainWindow : Window
         _guide = new CampaignGuideService();
 
         string assetsDir = Path.Combine(AppContext.BaseDirectory, "Assets");
-        _guide.Load(Path.Combine(assetsDir, "data"));
+        string dataDir = Path.Combine(assetsDir, "data");
+        _guide.Load(dataDir);
         _renderer = new LineRenderer();
+        _zoneMapRenderer = new ZoneMapRenderer();
+        _zoneMapRenderer.Load(dataDir);
+        _milestoneService = new MilestoneService();
+        _milestoneService.Load(dataDir);
 
         _logWatcher = new ClientLogWatcher();
         _logWatcher.AreaEntered += OnAreaEntered;
@@ -155,6 +165,7 @@ public partial class MainWindow : Window
         menu.Items.Add("Megjelenítés / Elrejtés (F2)", null, (_, _) => Dispatcher.Invoke(ToggleOverlayVisibility));
         menu.Items.Add("Átkattintható mód ki/be (F6)", null, (_, _) => Dispatcher.Invoke(ToggleClickThrough));
         menu.Items.Add("Szinkronizálás zónához (F5)", null, (_, _) => Dispatcher.Invoke(SyncToCurrentZone));
+        menu.Items.Add("Zóna térkép ki/be (F7)", null, (_, _) => Dispatcher.Invoke(ToggleZoneMap));
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Beállítások...", null, (_, _) => Dispatcher.Invoke(OpenSettings));
         menu.Items.Add("Kilépés", null, (_, _) => Dispatcher.Invoke(Close));
@@ -170,6 +181,7 @@ public partial class MainWindow : Window
         PoeWindowService.RegisterHotKey(_hwnd, HOTKEY_NEXT, 0, VK_F4);
         PoeWindowService.RegisterHotKey(_hwnd, HOTKEY_SYNC, 0, VK_F5);
         PoeWindowService.RegisterHotKey(_hwnd, HOTKEY_LOCK, 0, VK_F6);
+        PoeWindowService.RegisterHotKey(_hwnd, HOTKEY_MAP, 0, VK_F7);
     }
 
     private void UnregisterHotkeys()
@@ -180,6 +192,7 @@ public partial class MainWindow : Window
         PoeWindowService.UnregisterHotKey(_hwnd, HOTKEY_NEXT);
         PoeWindowService.UnregisterHotKey(_hwnd, HOTKEY_SYNC);
         PoeWindowService.UnregisterHotKey(_hwnd, HOTKEY_LOCK);
+        PoeWindowService.UnregisterHotKey(_hwnd, HOTKEY_MAP);
     }
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -207,6 +220,10 @@ public partial class MainWindow : Window
                     break;
                 case HOTKEY_LOCK:
                     ToggleClickThrough();
+                    handled = true;
+                    break;
+                case HOTKEY_MAP:
+                    ToggleZoneMap();
                     handled = true;
                     break;
             }
@@ -285,6 +302,8 @@ public partial class MainWindow : Window
             if (string.IsNullOrWhiteSpace(_settings.CharacterName))
                 _settings.CharacterName = charName;
             UpdateZoneAndXpBadges();
+            if (_guide.Pages.Count > 0)
+                UpdateMilestoneBanner(_guide.Pages[_guide.ClampIndex(_settings.CurrentStepIndex)]);
         });
     }
 
@@ -364,6 +383,23 @@ public partial class MainWindow : Window
         {
             NextTargetText.Text = "Kampány vége – irány az Endgame Atlas!";
         }
+
+        // Render toggleable zone layout mini-map
+        if (_settings.ShowZoneMap)
+        {
+            ZoneMapHost.Content = _zoneMapRenderer.RenderZoneMap(page, Width);
+            ZoneMapHost.Visibility = Visibility.Visible;
+            MapToggleBtn.Content = "Map ✓";
+        }
+        else
+        {
+            ZoneMapHost.Content = null;
+            ZoneMapHost.Visibility = Visibility.Collapsed;
+            MapToggleBtn.Content = "Map (F7)";
+        }
+
+        // Update leveling milestone banner (Weapon tiers, Gems, Flasks)
+        UpdateMilestoneBanner(page);
 
         StepsContainer.Children.Clear();
         var visibleSteps = _guide.GetVisibleSteps(page, _settings.ShowOptionals)
@@ -594,7 +630,58 @@ public partial class MainWindow : Window
     private void PrevButton_Click(object sender, RoutedEventArgs e) => StepPrevious();
     private void NextButton_Click(object sender, RoutedEventArgs e) => StepNext(manual: true);
     private void SyncButton_Click(object sender, RoutedEventArgs e) => SyncToCurrentZone();
+    private void MapToggleButton_Click(object sender, RoutedEventArgs e) => ToggleZoneMap();
     private void LockButton_Click(object sender, RoutedEventArgs e) => ToggleClickThrough();
+
+    private void ToggleZoneMap()
+    {
+        _settings.ShowZoneMap = !_settings.ShowZoneMap;
+        _settings.Save();
+        RenderCurrentStep();
+    }
+
+    private void UpdateMilestoneBanner(GuidePage page)
+    {
+        if (!_settings.ShowLevelMilestones)
+        {
+            MilestoneBanner.Visibility = Visibility.Collapsed;
+            _activeMilestone = null;
+            return;
+        }
+
+        int effectiveLevel = _logWatcher.State.CharacterLevel;
+        if (effectiveLevel <= 0)
+        {
+            effectiveLevel = _logWatcher.State.AreaLevel;
+            if (effectiveLevel <= 0 && _guide.AreasById.TryGetValue(page.AreaId, out var aInfo) && aInfo.Level.HasValue)
+                effectiveLevel = aInfo.Level.Value;
+        }
+
+        var milestone = _milestoneService.GetActiveMilestone(effectiveLevel, _settings.DismissedMilestoneLevels);
+        _activeMilestone = milestone;
+
+        if (milestone == null)
+        {
+            MilestoneBanner.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        MilestoneTitleText.Text = $"⚡ {milestone.Title}";
+        MilestoneWeaponText.Text = $"⚔ Fegyver: {milestone.Weapon}";
+        MilestoneGemsText.Text = $"💎 Gemek: {milestone.Gems}";
+        MilestoneGearText.Text = $"🧪 Gear / Flask: {milestone.Gear}";
+        MilestoneBanner.Visibility = Visibility.Visible;
+    }
+
+    private void DismissMilestoneButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_activeMilestone != null)
+        {
+            _settings.DismissedMilestoneLevels.Add(_activeMilestone.Level);
+            _settings.Save();
+        }
+        MilestoneBanner.Visibility = Visibility.Collapsed;
+    }
     private void SettingsButton_Click(object sender, RoutedEventArgs e) => OpenSettings();
     private void HideButton_Click(object sender, RoutedEventArgs e) => ToggleOverlayVisibility();
 

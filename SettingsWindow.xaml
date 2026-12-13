@@ -58,6 +58,14 @@
                       Content="Boss tippek és megjegyzések megjelenítése"
                       Foreground="#F2ECE0"
                       Margin="0,0,0,7"/>
+            <CheckBox x:Name="ShowZoneMapCheck"
+                      Content="Zóna térkép (elhelyezkedés) megjelenítése (F7)"
+                      Foreground="#F2ECE0"
+                      Margin="0,0,0,7"/>
+            <CheckBox x:Name="ShowMilestonesCheck"
+                      Content="Szint-mérföldkő emlékeztetők (fegyver tierek, gemek, flaskok)"
+                      Foreground="#F2ECE0"
+                      Margin="0,0,0,7"/>
             <CheckBox x:Name="OnlyWhenPoeActiveCheck"
                       Content="Csak akkor látszódjon, ha a PoE2 ablak aktív"
                       Foreground="#F2ECE0"
@@ -114,7 +122,7 @@
 
             <!-- Hotkeys Legend -->
             <Border Background="#1B1822" BorderBrush="#3E3222" BorderThickness="1" CornerRadius="3" Padding="9,6" Margin="0,0,0,14">
-                <TextBlock Text="F2 Elrejtés/Mutatás  •  F3 Előző  •  F4 Következő  •  F5 Okos Sync  •  F6 Átkattintható"
+                <TextBlock Text="F2 Elrejtés  •  F3 Előző  •  F4 Következő  •  F5 Sync  •  F6 Átkattintható  •  F7 Térkép"
                            Foreground="#B8AF9E"
                            FontSize="11"
                            TextWrapping="Wrap"/>

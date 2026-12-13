@@ -1,0 +1,569 @@
+[
+  {
+    "areaId": "g1_1",
+    "hint": "Egyenesen előre: Wounded Man → ládák → Bloated Miller → Clearfell Encampment.",
+    "nodes": [
+      { "label": "Start", "type": "entry", "x": 0.12, "y": 0.72 },
+      { "label": "Wounded Man", "type": "quest", "x": 0.34, "y": 0.56 },
+      { "label": "Bloated Miller", "type": "boss", "x": 0.68, "y": 0.40 },
+      { "label": "Encampment", "type": "exit", "x": 0.88, "y": 0.25 }
+    ],
+    "links": [[0, 1], [1, 2], [2, 3]]
+  },
+  {
+    "areaId": "g1_2",
+    "hint": "Északon Beira (+10% Cold Res), szélén Mud Burrow (Devourer) és Camp, északkeleten Grelwood.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.16, "y": 0.80 },
+      { "label": "Camp (Gem)", "type": "opt", "x": 0.22, "y": 0.44 },
+      { "label": "Mud Burrow", "type": "opt", "x": 0.78, "y": 0.72 },
+      { "label": "Beira", "type": "boss", "x": 0.48, "y": 0.22 },
+      { "label": "Grelwood", "type": "exit", "x": 0.84, "y": 0.24 }
+    ],
+    "links": [[0, 1], [1, 3], [0, 2], [3, 4]]
+  },
+  {
+    "areaId": "g1_4",
+    "hint": "Fénylő gyökerek a WP-hez (Una + Tree of Souls). Folyón felfelé Red Vale, gombáknál Grim Tangle.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.78 },
+      { "label": "Witch Hut", "type": "opt", "x": 0.24, "y": 0.36 },
+      { "label": "WP / Tree of Souls", "type": "wp", "x": 0.50, "y": 0.50 },
+      { "label": "Brambleghast", "type": "boss", "x": 0.54, "y": 0.82 },
+      { "label": "Red Vale (Folyó↑)", "type": "exit", "x": 0.84, "y": 0.22 },
+      { "label": "Grim Tangle", "type": "exit", "x": 0.84, "y": 0.68 }
+    ],
+    "links": [[0, 2], [2, 4], [2, 5], [0, 1], [2, 3]]
+  },
+  {
+    "areaId": "g1_5",
+    "hint": "Körbe a zónában 3 Obelisk of Rust (3 Rune). Az utolsónál jön a Rust King → Portal townba.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.15, "y": 0.75 },
+      { "label": "Obelisk 1", "type": "quest", "x": 0.32, "y": 0.26 },
+      { "label": "Obelisk 2", "type": "quest", "x": 0.76, "y": 0.28 },
+      { "label": "Obelisk 3 + Rust King", "type": "boss", "x": 0.74, "y": 0.76 }
+    ],
+    "links": [[0, 1], [1, 2], [2, 3]]
+  },
+  {
+    "areaId": "g1_6",
+    "hint": "Idézd meg Unát az elején, kövesd a koporsókat a Cemetery felé (útközben Rotten Druid).",
+    "nodes": [
+      { "label": "Bejárat + Una", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Rotten Druid", "type": "boss", "x": 0.52, "y": 0.32 },
+      { "label": "Cemetery", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g1_7",
+    "hint": "Középen WP + Kapu + Lachlann. Két oldalon Mausoleum (Draven) és Tomb (Asinia) a 2 kulcsért.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.22, "y": 0.76 },
+      { "label": "Mausoleum (G1_8)", "type": "quest", "x": 0.24, "y": 0.24 },
+      { "label": "Tomb (G1_9)", "type": "quest", "x": 0.78, "y": 0.74 },
+      { "label": "Kapu / Lachlann", "type": "boss", "x": 0.62, "y": 0.38 },
+      { "label": "Hunting Grounds", "type": "exit", "x": 0.86, "y": 0.22 }
+    ],
+    "links": [[0, 1], [0, 2], [0, 3], [3, 4]]
+  },
+  {
+    "areaId": "g1_8",
+    "hint": "Középső csempén túl Draven (Key Piece). Oszlop kapcsoló → Blood Basin (Forged in Blood).",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.72 },
+      { "label": "Blood Basin (Switch)", "type": "opt", "x": 0.46, "y": 0.30 },
+      { "label": "Draven (Key Piece)", "type": "boss", "x": 0.82, "y": 0.36 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g1_9",
+    "hint": "Haladj át a kriptán Asinia arénájához (Key Piece). Opcionális Knight kincs az aréna mellett.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Treasure (Opt)", "type": "opt", "x": 0.56, "y": 0.72 },
+      { "label": "Asinia (Key Piece)", "type": "boss", "x": 0.82, "y": 0.28 }
+    ],
+    "links": [[0, 2], [0, 1]]
+  },
+  {
+    "areaId": "g1_11",
+    "hint": "Kövesd a pálya szélét: Crowbell (+2 Passive), Farmlands WP bejárat, és Freythorn bejárat!",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Ritual (Opt)", "type": "opt", "x": 0.48, "y": 0.52 },
+      { "label": "Crowbell (+2 Skill)", "type": "boss", "x": 0.32, "y": 0.20 },
+      { "label": "Freythorn", "type": "exit", "x": 0.82, "y": 0.24 },
+      { "label": "Ogham Farmlands", "type": "exit", "x": 0.82, "y": 0.74 }
+    ],
+    "links": [[0, 2], [2, 3], [0, 4], [0, 1]]
+  },
+  {
+    "areaId": "g1_12",
+    "hint": "3 Ritual oltár (minden kész oltár mutatja a következőt) → King in the Mists (+30 Spirit).",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Ritual 1", "type": "quest", "x": 0.34, "y": 0.42 },
+      { "label": "Ritual 2", "type": "quest", "x": 0.56, "y": 0.66 },
+      { "label": "Ritual 3", "type": "quest", "x": 0.64, "y": 0.26 },
+      { "label": "King in the Mists", "type": "boss", "x": 0.86, "y": 0.42 }
+    ],
+    "links": [[0, 1], [1, 2], [2, 3], [3, 4]]
+  },
+  {
+    "areaId": "g1_13_1",
+    "hint": "Az út Una házához visz (Lute = +2 Passive). A másik főút az Ogham Village kijárathoz vezet.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Una's Hut (Lute)", "type": "quest", "x": 0.48, "y": 0.34 },
+      { "label": "Crop Circle (Opt)", "type": "opt", "x": 0.52, "y": 0.78 },
+      { "label": "Ogham Village", "type": "exit", "x": 0.86, "y": 0.30 }
+    ],
+    "links": [[0, 1], [1, 3], [0, 2]]
+  },
+  {
+    "areaId": "g1_13_2",
+    "hint": "Kövesd az utat a Smithy/Workshop-hoz (Renly Tools = Salvage Bench), majd Executioner → Ramparts.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Workshop (Tools)", "type": "quest", "x": 0.46, "y": 0.66 },
+      { "label": "Executioner", "type": "boss", "x": 0.72, "y": 0.30 },
+      { "label": "Manor Ramparts", "type": "exit", "x": 0.88, "y": 0.20 }
+    ],
+    "links": [[0, 1], [1, 2], [2, 3]]
+  },
+  {
+    "areaId": "g1_14",
+    "hint": "Lineáris fal-útvonal az Ogham Manor felé. Szélén Gallows opcionális support gemmel.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.78 },
+      { "label": "Gallows (Opt)", "type": "opt", "x": 0.50, "y": 0.32 },
+      { "label": "Ogham Manor", "type": "exit", "x": 0.86, "y": 0.26 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g1_15",
+    "hint": "1. emelet: Candlemass (+20 Max Life) → lépcsők lefelé → 3. emelet: Count Geonor (Act 1 Boss).",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.72 },
+      { "label": "1F: Candlemass (+HP)", "type": "boss", "x": 0.44, "y": 0.34 },
+      { "label": "2F → 3F Lépcső", "type": "quest", "x": 0.64, "y": 0.62 },
+      { "label": "3F: Count Geonor", "type": "boss", "x": 0.86, "y": 0.30 }
+    ],
+    "links": [[0, 1], [1, 2], [2, 3]]
+  },
+
+  {
+    "areaId": "g2_1",
+    "hint": "Lándzsasorok mutatják a csont-átjárót Rathbreakerhez → Portal ki → Zarka → Ardura Caravan.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Camp (Opt)", "type": "opt", "x": 0.42, "y": 0.30 },
+      { "label": "Rathbreaker", "type": "boss", "x": 0.74, "y": 0.38 },
+      { "label": "Ardura Caravan", "type": "exit", "x": 0.88, "y": 0.72 }
+    ],
+    "links": [[0, 2], [0, 1], [2, 3]]
+  },
+  {
+    "areaId": "g2_10_1",
+    "hint": "Keresd a Mawdun Mine bejáratot; a pálya szélén War Cache opcionális Artificer Orb.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "War Cache (Opt)", "type": "opt", "x": 0.48, "y": 0.28 },
+      { "label": "Mawdun Mine", "type": "exit", "x": 0.86, "y": 0.32 }
+    ],
+    "links": [[0, 2], [0, 1]]
+  },
+  {
+    "areaId": "g2_10_2",
+    "hint": "Haladj a bánya végéig Rudja boss-hoz, szabadítsd ki Risut → Portal a karavánhoz.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Rudja + Risu", "type": "boss", "x": 0.84, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g2_2",
+    "hint": "Sárga pecsétes kapuk vezetnek Balbalához (Trial of Sekhemas érme), onnan Halani Gates.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Balbala (Ascend)", "type": "boss", "x": 0.54, "y": 0.32 },
+      { "label": "Halani Gates", "type": "exit", "x": 0.86, "y": 0.38 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g2_5_1",
+    "hint": "Nyílt sivatag, keresd a Bone Pits kijáratot a szélén.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.16, "y": 0.76 },
+      { "label": "Bone Pits", "type": "exit", "x": 0.84, "y": 0.26 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g2_5_2",
+    "hint": "Zóna végén Ekbab & Iktab bossok → Mastodon Tusks (Quest tárgy).",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Mastodon Boss (Tusks)", "type": "boss", "x": 0.84, "y": 0.30 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g2_4_1",
+    "hint": "Öld meg Kabalát (+2 Passive), szerezz Kabala Relicet, majd irány a Lost City kijárat.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Kabala (+2 Skill)", "type": "boss", "x": 0.50, "y": 0.30 },
+      { "label": "Lost City", "type": "exit", "x": 0.86, "y": 0.32 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g2_4_2",
+    "hint": "Haladj át a romvároson a Buried Shrines bejáratig.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Buried Shrines", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g2_4_3",
+    "hint": "Zóna végén Azarian → Essence of Water (és a kincs-szobában extra loot).",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Heart of Keth / Azarian", "type": "boss", "x": 0.84, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g2_6",
+    "hint": "3 Ancient Seal aktiválása (kék oszlopok) → megnyílik a Titan Grotto, plusz Relic oltár (buff).",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "3 Ancient Seals", "type": "quest", "x": 0.48, "y": 0.36 },
+      { "label": "Relic Altar (Buff)", "type": "opt", "x": 0.34, "y": 0.76 },
+      { "label": "Titan Grotto", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1], [1, 3], [0, 2]]
+  },
+  {
+    "areaId": "g2_7",
+    "hint": "Barlang végén Zalmarath a Colossus → Flame Ruby.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Zalmarath (Ruby)", "type": "boss", "x": 0.84, "y": 0.30 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g2_8",
+    "hint": "Keresd a Fallen Dekhara-t (Final Letter = +2 Passive), majd tovább Path of Mourning felé.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Final Letter (+2 Skill)", "type": "quest", "x": 0.50, "y": 0.34 },
+      { "label": "Path of Mourning", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g2_9_1",
+    "hint": "Egyenesen át a Spires of Deshar bejáratig.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Spires of Deshar", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g2_9_2",
+    "hint": "Útközben Sisters of Garukhan (+10% Lightning Res!), a végén Tor Gul boss.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Sisters (+10% Light Res)", "type": "quest", "x": 0.50, "y": 0.36 },
+      { "label": "Tor Gul", "type": "boss", "x": 0.86, "y": 0.26 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g2_12",
+    "hint": "Hosszú lineáris hajó-híd → Jamanra, the Abomination (Act 2 Boss).",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.72 },
+      { "label": "Dreadnought Vanguard", "type": "quest", "x": 0.50, "y": 0.50 },
+      { "label": "Jamanra (Act 2 Boss)", "type": "boss", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+
+  {
+    "areaId": "g3_1",
+    "hint": "Az elején Rootdredge (opcionális), haladj át a mocsáron Ziggurat Encampment felé.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.76 },
+      { "label": "Rootdredge (Opt)", "type": "opt", "x": 0.48, "y": 0.34 },
+      { "label": "Ziggurat Encampment", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g3_3",
+    "hint": "Keresd a Mighty Silverfist (+2 Passive), Venom Crypts bejáratot és Infested Barrens kijáratot.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Silverfist (+2 Skill)", "type": "boss", "x": 0.46, "y": 0.28 },
+      { "label": "Venom Crypts (G3_4)", "type": "quest", "x": 0.48, "y": 0.76 },
+      { "label": "Infested Barrens", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1], [0, 2], [1, 3]]
+  },
+  {
+    "areaId": "g3_4",
+    "hint": "Kripta végén Corpse Venom (add le Servinek a választott permanens buffért!).",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Corpse Venom (Buff)", "type": "quest", "x": 0.84, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g3_2_1",
+    "hint": "Hub zóna: aktiváld a WP-t, keresd a Chimeral Wetlands és Azak Bog / Matlan Waterways bejáratokat.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.16, "y": 0.72 },
+      { "label": "Matlan Waterways", "type": "quest", "x": 0.46, "y": 0.76 },
+      { "label": "Azak Bog", "type": "exit", "x": 0.78, "y": 0.74 },
+      { "label": "Chimeral Wetlands", "type": "exit", "x": 0.82, "y": 0.24 }
+    ],
+    "links": [[0, 3], [0, 2], [0, 1]]
+  },
+  {
+    "areaId": "g3_5",
+    "hint": "Öld meg Xyclucian-t (Chimeral Inscribed Ultimatum) → Jiquani's Machinarium / Temple of Chaos.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Xyclucian", "type": "boss", "x": 0.50, "y": 0.44 },
+      { "label": "Temple of Chaos", "type": "opt", "x": 0.44, "y": 0.18 },
+      { "label": "Machinarium", "type": "exit", "x": 0.86, "y": 0.30 }
+    ],
+    "links": [[0, 1], [1, 3], [1, 2]]
+  },
+  {
+    "areaId": "g3_6_1",
+    "hint": "Szerezz Small Soul Core-okat, öld meg Blackjaw-t (+10% Fire Res!), nyisd meg a Sanctumot.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Soul Cores", "type": "quest", "x": 0.44, "y": 0.68 },
+      { "label": "Blackjaw (+10% Fire)", "type": "boss", "x": 0.52, "y": 0.24 },
+      { "label": "Jiquani's Sanctum", "type": "exit", "x": 0.86, "y": 0.30 }
+    ],
+    "links": [[0, 1], [1, 3], [0, 2]]
+  },
+  {
+    "areaId": "g3_6_2",
+    "hint": "2 Medium Soul Core → két generátor bekapcsolása → Zicoatl boss (Large Soul Core).",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "2 Generátor", "type": "quest", "x": 0.50, "y": 0.42 },
+      { "label": "Zicoatl (Large Core)", "type": "boss", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g3_7",
+    "hint": "Keresd Ignagduk-ot (+30 Spirit!), a lángoló fáklyák a bosshoz vezetnek.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Ignagduk (+30 Spirit)", "type": "boss", "x": 0.84, "y": 0.26 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g3_2_2",
+    "hint": "Lineáris csatorna, húzd meg a karokat a víz leeresztéséhez → Drowned City megnyílik.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Víz-karok", "type": "quest", "x": 0.52, "y": 0.48 },
+      { "label": "Nagy kar (Víz le)", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g3_8",
+    "hint": "Keresd a Molten Vault (Reforging Bench) és Apex of Filth kijáratokat.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Molten Vault (Bench)", "type": "opt", "x": 0.54, "y": 0.74 },
+      { "label": "Apex of Filth", "type": "exit", "x": 0.86, "y": 0.26 }
+    ],
+    "links": [[0, 2], [0, 1]]
+  },
+  {
+    "areaId": "g3_11",
+    "hint": "Haladj körbe a Queen of Filth arénájáig (Temple Door Idol).",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Queen of Filth", "type": "boss", "x": 0.84, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g3_12",
+    "hint": "3 emelet felfelé a nap-templomban → Ketzuli, High Priest of the Sun.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.76 },
+      { "label": "Lépcsők felfelé", "type": "quest", "x": 0.50, "y": 0.50 },
+      { "label": "Ketzuli", "type": "boss", "x": 0.86, "y": 0.24 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g3_14",
+    "hint": "Múltbeli Utzaal: öld meg Viper Napuatzi-t → Aggorat.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Viper Napuatzi", "type": "boss", "x": 0.68, "y": 0.36 },
+      { "label": "Aggorat", "type": "exit", "x": 0.88, "y": 0.22 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g3_16",
+    "hint": "Keresd a Sacrificial Heart-ot (oltárnál +2 Passive!), majd Black Chambers.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Sacrificial Altar (+2)", "type": "quest", "x": 0.52, "y": 0.38 },
+      { "label": "Black Chambers", "type": "exit", "x": 0.86, "y": 0.26 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g3_17",
+    "hint": "Haladj át a csarnokon Doryani-hoz (Act 3 Boss).",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Doryani (Act 3 Boss)", "type": "boss", "x": 0.84, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+
+  {
+    "areaId": "g4_3_1",
+    "hint": "Part mentén haladj a Singing Caverns bejáratig (útközben opcionális boss/chest).",
+    "nodes": [
+      { "label": "Hajó / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Singing Caverns", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g4_3_2",
+    "hint": "Barlang végén Diamora, Song of Death → Pearlescent Amulet / Quest.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Diamora", "type": "boss", "x": 0.84, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g4_1_1",
+    "hint": "Haladj fel a vulkanikus szigeten a Volcanic Warrens bejáratig.",
+    "nodes": [
+      { "label": "Hajó / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Volcanic Warrens", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g4_1_2",
+    "hint": "Végén Krutog, Lord of Kin boss.",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "Krutog", "type": "boss", "x": 0.84, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g4_4_1",
+    "hint": "Szigeten át a Halls of the Dead / Trial of the Ancestors bejáratig (permanens Tattoo buffok!).",
+    "nodes": [
+      { "label": "Hajó / WP", "type": "wp", "x": 0.14, "y": 0.76 },
+      { "label": "Halls of the Dead", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g4_5_1",
+    "hint": "Börtön-szárnyakon át a Solitary Confinement (Prisoner boss) felé.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Solitary Confinement", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g4_11_2",
+    "hint": "Haladj a törzs szívéig → Tavakai (Act 4 Boss).",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Tavakai (Act 4 Boss)", "type": "boss", "x": 0.84, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+
+  {
+    "areaId": "g5_1",
+    "hint": "Kikötőn át előre The Hideaway (Act 5 Town) felé.",
+    "nodes": [
+      { "label": "Start", "type": "entry", "x": 0.14, "y": 0.74 },
+      { "label": "The Hideaway", "type": "exit", "x": 0.86, "y": 0.28 }
+    ],
+    "links": [[0, 1]]
+  },
+  {
+    "areaId": "g5_6",
+    "hint": "Aréna körökön át a bajnok bossig → Eternal Pantheon.",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Arena Boss", "type": "boss", "x": 0.62, "y": 0.38 },
+      { "label": "Eternal Pantheon", "type": "exit", "x": 0.88, "y": 0.24 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g5_16",
+    "hint": "Oriath főtere → Act 5 végső összecsapás → All That Remains (Act 6).",
+    "nodes": [
+      { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
+      { "label": "Act 5 Boss", "type": "boss", "x": 0.68, "y": 0.36 },
+      { "label": "All That Remains", "type": "exit", "x": 0.88, "y": 0.22 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+
+  {
+    "areaId": "g6_1",
+    "hint": "Központi tér a 4 Álom (Asala, Doryani, Tavakai, Oriana) és a Domain of the Beast felé.",
+    "nodes": [
+      { "label": "All That Remains", "type": "wp", "x": 0.16, "y": 0.74 },
+      { "label": "Álom Portálok", "type": "quest", "x": 0.50, "y": 0.46 },
+      { "label": "Domain of the Beast", "type": "exit", "x": 0.86, "y": 0.24 }
+    ],
+    "links": [[0, 1], [1, 2]]
+  },
+  {
+    "areaId": "g6_6_2",
+    "hint": "Végső kampány aréna: The Beast → Endgame Atlas megnyílik!",
+    "nodes": [
+      { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.72 },
+      { "label": "The Beast (Final Boss)", "type": "boss", "x": 0.82, "y": 0.30 }
+    ],
+    "links": [[0, 1]]
+  }
+]

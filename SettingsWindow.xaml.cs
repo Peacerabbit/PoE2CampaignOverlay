@@ -21,6 +21,8 @@ public partial class SettingsWindow : Window
 
         ShowOptionalsCheck.IsChecked = _settings.ShowOptionals;
         ShowBossTipsCheck.IsChecked = _settings.ShowBossTips;
+        ShowZoneMapCheck.IsChecked = _settings.ShowZoneMap;
+        ShowMilestonesCheck.IsChecked = _settings.ShowLevelMilestones;
         OnlyWhenPoeActiveCheck.IsChecked = _settings.ShowOnlyWhenPoeActive;
         ClickThroughCheck.IsChecked = _settings.ClickThrough;
         ShowTimerCheck.IsChecked = _settings.ShowTimer;
@@ -56,6 +58,7 @@ public partial class SettingsWindow : Window
     private void ResetCompleted_Click(object sender, RoutedEventArgs e)
     {
         _settings.CompletedStepIds.Clear();
+        _settings.DismissedMilestoneLevels.Clear();
         _settings.Save();
         ResetCompletedBtn.Content = "✓ Visszaállítva";
     }
@@ -65,6 +68,8 @@ public partial class SettingsWindow : Window
         _settings.CustomClientLogPath = ClientLogBox.Text.Trim();
         _settings.ShowOptionals = ShowOptionalsCheck.IsChecked == true;
         _settings.ShowBossTips = ShowBossTipsCheck.IsChecked == true;
+        _settings.ShowZoneMap = ShowZoneMapCheck.IsChecked == true;
+        _settings.ShowLevelMilestones = ShowMilestonesCheck.IsChecked == true;
         _settings.ShowOnlyWhenPoeActive = OnlyWhenPoeActiveCheck.IsChecked == true;
         _settings.ClickThrough = ClickThroughCheck.IsChecked == true;
         _settings.ShowTimer = ShowTimerCheck.IsChecked == true;

@@ -28,6 +28,8 @@ public static class InstallerService
             ("PoE2CampaignOverlay.Assets.data.guide_poe2source.json", Path.Combine("Assets", "data", "guide_poe2source.json")),
             ("PoE2CampaignOverlay.Assets.data.areas_poe2.json", Path.Combine("Assets", "data", "areas_poe2.json")),
             ("PoE2CampaignOverlay.Assets.data.quest_map_poe2.json", Path.Combine("Assets", "data", "quest_map_poe2.json")),
+            ("PoE2CampaignOverlay.Assets.data.zone_layouts_poe2.json", Path.Combine("Assets", "data", "zone_layouts_poe2.json")),
+            ("PoE2CampaignOverlay.Assets.data.level_milestones_poe2.json", Path.Combine("Assets", "data", "level_milestones_poe2.json")),
             ("PoE2CampaignOverlay.Assets.app.ico", Path.Combine("Assets", "app.ico"))
         };
 
@@ -79,7 +81,7 @@ public static class InstallerService
         // Register Windows Uninstall entry (per-user HKCU, no admin required)
         using var key = Registry.CurrentUser.CreateSubKey(UninstallRegPath);
         key.SetValue("DisplayName", AppName);
-        key.SetValue("DisplayVersion", "1.0.0");
+        key.SetValue("DisplayVersion", "1.1.0");
         key.SetValue("Publisher", "PoE2 Campaign Overlay");
         key.SetValue("InstallLocation", installDir);
         key.SetValue("DisplayIcon", iconPath);

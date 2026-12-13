@@ -8,6 +8,8 @@ public class AppSettings
     public int CurrentStepIndex { get; set; } = 0;
     public bool ShowOptionals { get; set; } = true;
     public bool ShowBossTips { get; set; } = true;
+    public bool ShowZoneMap { get; set; } = false;
+    public bool ShowLevelMilestones { get; set; } = true;
     public bool ShowOnlyWhenPoeActive { get; set; } = false;
     public bool ClickThrough { get; set; } = false;
     public bool ShowTimer { get; set; } = true;
@@ -28,6 +30,7 @@ public class AppSettings
     public double OcrHeight { get; set; } = 0.55;
 
     public HashSet<string> CompletedStepIds { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    public HashSet<int> DismissedMilestoneLevels { get; set; } = new();
 
     private static string ConfigPath =>
         Path.Combine(AppContext.BaseDirectory, "config.json");

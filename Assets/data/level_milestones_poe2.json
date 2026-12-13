@@ -1,0 +1,100 @@
+[
+  {
+    "level": 4,
+    "title": "Lv 4 – Korai Flask & MS Csizma ugrás",
+    "weapon": "Nézz rá a vendorra: új fegyver base + Transmute/Augment (flat Phys/Ele dmg).",
+    "gems": "Skill Gem Lv 2–3: vágj új Uncut Skill Gemet a fő sebzésedre!",
+    "gear": "Medium Life/Mana Flask nyílik! Keress 10% Movement Speed csizmát (Runner's)."
+  },
+  {
+    "level": 6,
+    "title": "Lv 6 – Tier 2 Skill Gemek & Vendor frissítés",
+    "weapon": "Lv 5–6 fegyver base ugrás! Ellenőrizd a town vendorokat minden szintlépés után.",
+    "gems": "Uncut Skill Gem Tier 2 (Gem Lv 3+) megnyílt — új fő skillek és erős upgrade!",
+    "gear": "Kezdj Cold Res gyűrűt keresni Act 1 végére (Count Geonor)."
+  },
+  {
+    "level": 10,
+    "title": "Lv 10 – Első nagy Act 1 Power Spike",
+    "weapon": "Lv 10 fegyver base tier ugrás! Használj Artificer's Orbot + Iron/Elemental Rune-t a fegyveredbe.",
+    "gems": "Uncut Spirit Gem (Lv 4) + Freythorn (+30 Spirit) — kapcsold be az első aurádat/buffodat!",
+    "gear": "Greater Life/Mana Flask nyílik. Salvage Bench (Renly) megnyílik Ogham Village után."
+  },
+  {
+    "level": 14,
+    "title": "Lv 14 – Tier 3 Skill Gemek (Gem Lv 5)",
+    "weapon": "Ellenőrizd a fegyveredet Count Geonor előtt — egy új Lv 12–14 base megduplázhatja a DPS-ed!",
+    "gems": "Uncut Skill Gem Tier 3 (Gem Lv 5+) megnyílt — nagy skillek és hatalmas alap-sebzés ugrás!",
+    "gear": "Cold Resistance + Life prioritás Act 1 boss ellen."
+  },
+  {
+    "level": 16,
+    "title": "Lv 16 – Act 2 Fegyver Tierek & 15% MS Csizma",
+    "weapon": "Act 2 Ardura Caravan vendor: új Tier 2 fegyver base-ek! Mindenképp cserélj fegyvert.",
+    "gems": "Upgrade-eld a fő skill gemedet Lv 5–6-ra, gyűjtsd a Tier 1 Support Gemeket.",
+    "gear": "15% Movement Speed csizma tier megnyílt! Greater Flask csere."
+  },
+  {
+    "level": 22,
+    "title": "Lv 22 – Tier 4 Skill Gemek & Mid-Act 2 Fegyverek",
+    "weapon": "Nagy fegyver base ugrás (Lv 20–22, pl. Dualstring Bow / új 2H és caster base-ek) — vendor check!",
+    "gems": "Uncut Skill Gem Tier 4 (Gem Lv 7+) megnyílt! Készülj a Trial of Sekhemas (1. Ascendancy) harcra.",
+    "gear": "Grand Life/Mana Flask (~Lv 23). Lightning Resistance gyűjtése Act 2 végére (Jamanra)."
+  },
+  {
+    "level": 26,
+    "title": "Lv 26 – Spirit Gem Lv 8 & Support Tier 2 közeleg",
+    "weapon": "Lv 26–28 fegyver base csere + 2 Rune socket az új fegyverbe!",
+    "gems": "Uncut Spirit Gem Lv 8 (2. Spirit tier) + Lesser Jeweller's Orb (3. support socket a fő skillre!).",
+    "gear": "Lightning Resistance cap (50–75%) Jamanra előtt nagyon sokat segít."
+  },
+  {
+    "level": 31,
+    "title": "Lv 31 – Tier 5 Skill Gemek (Gem Lv 9) & Support Tier II",
+    "weapon": "Act 3 Ziggurat vendor: Lv 30–33 fegyver base tier ugrás — óriási DPS növekedés!",
+    "gems": "Uncut Skill Gem Tier 5 (Gem Lv 9+) ÉS Uncut Support Gem Tier II megnyílt!",
+    "gear": "Giant Life/Mana Flask + Fire/Chaos Resistance figyelése Act 3-ban."
+  },
+  {
+    "level": 33,
+    "title": "Lv 33 – 20% MS Csizma & Act 3 Fegyver Spike",
+    "weapon": "Act 3 mid-tier fegyver base-ek (Lv 33) — ha még Act 2-es fegyvered van, azonnal cserélj!",
+    "gems": "Húzd fel a fő skillt Gem Lv 9–10-re + Azak Bog (+30 Spirit) után 2. Spirit buff!",
+    "gear": "20% Movement Speed csizma tier megnyílt!"
+  },
+  {
+    "level": 41,
+    "title": "Lv 41 – Tier 6 Skill Gemek (Gem Lv 11) & Advanced Fegyverek",
+    "weapon": "Lv 40–42 Advanced fegyver base ugrás — nézd át a vendorokat és a földön lévő kék/sárga base-eket!",
+    "gems": "Uncut Skill Gem Tier 6 (Gem Lv 11+) megnyílt! Használj Lesser Jeweller's Orbot (4-link).",
+    "gear": "Colossal Life/Mana Flask. Törekedj 60%+ Elemental Resistance-okra."
+  },
+  {
+    "level": 46,
+    "title": "Lv 46 – Act 4 Kingsmarch, Support Tier III & 25% MS Csizma",
+    "weapon": "Act 4 új fegyver base tierek (Lv 45–48) — nagy sebzésugrás a szigetekhez!",
+    "gems": "Uncut Support Gem Tier III megnyílt! Nézd át az új endgame supportokat.",
+    "gear": "25% Movement Speed csizma tier megnyílt! Ne hagyd ki a Trial of the Ancestors Tattoo buffokat."
+  },
+  {
+    "level": 52,
+    "title": "Lv 52 – Tier 7 Skill Gemek (Gem Lv 13) & Spirit Lv 14",
+    "weapon": "Lv 52+ Expert / high-tier fegyver base-ek nyílnak — hatalmas DPS ugrás Act 5 előtt!",
+    "gems": "Uncut Skill Gem Tier 7 (Gem Lv 13+ — utolsó kampány skill tier!) + Spirit Gem Lv 14.",
+    "gear": "Gargantuan Life/Mana Flask. Ele Resistance-ok közel 75%-on legyenek."
+  },
+  {
+    "level": 58,
+    "title": "Lv 58 – Act 5/6 Endgame-közeli Fegyverek & Gear",
+    "weapon": "Lv 58–60 top kampány fegyver base-ek — érdemes jó craftot / Rune-okat rakni bele Act 6-ra!",
+    "gems": "Fő skill Gem Lv 14+, próbálj 4–5 socketes setupot (Greater Jeweller's Orb).",
+    "gear": "75% Fire / Cold / Lightning Resistance cap + Life minden sloton."
+  },
+  {
+    "level": 64,
+    "title": "Lv 64 – Endgame / Atlas Készültség & 30% MS Csizma",
+    "weapon": "Endgame Expert fegyver base-ek (Lv 64+) — innen már Waystone/Map dropok skálázzák a tiereket.",
+    "gems": "Uncut Skill Gem Lv 15+ (Lv 16–20 már Mapekből esik).",
+    "gear": "30% Movement Speed csizma tier + Ultimate Flask + 75% Ele Res cap!"
+  }
+]

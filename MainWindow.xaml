@@ -176,6 +176,43 @@
                             </Rectangle.Fill>
                         </Rectangle>
 
+                        <!-- LEVELING MILESTONE REMINDER BANNER (Weapon tiers / Gems / Flasks) -->
+                        <Border x:Name="MilestoneBanner"
+                                Visibility="Collapsed"
+                                Background="#D9281D0E"
+                                BorderBrush="#C89B3C"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="9,6"
+                                Margin="0,0,0,7">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="MilestoneTitleText"
+                                               Text="⚡ Lv 10 Mérföldkő"
+                                               Foreground="#FFE28A"
+                                               FontWeight="Bold"
+                                               FontSize="12"
+                                               VerticalAlignment="Center"/>
+                                    <Button Grid.Column="1"
+                                            Style="{StaticResource PoeButtonStyle}"
+                                            Content="✓ Kész"
+                                            Padding="7,1"
+                                            FontSize="10.5"
+                                            Click="DismissMilestoneButton_Click"/>
+                                </Grid>
+                                <TextBlock x:Name="MilestoneWeaponText" Foreground="#F6D7A7" FontSize="11.5" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                                <TextBlock x:Name="MilestoneGemsText" Foreground="#9EE6FF" FontSize="11.5" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                                <TextBlock x:Name="MilestoneGearText" Foreground="#9BF6B5" FontSize="11.5" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- TOGGLEABLE ZONE LAYOUT MINI-MAP -->
+                        <ContentControl x:Name="ZoneMapHost" Visibility="Collapsed"/>
+
                         <!-- QUEST STEPS BODY -->
                         <StackPanel x:Name="StepsContainer" Margin="2,0,2,4"/>
 
@@ -254,6 +291,12 @@
                                         Margin="6,0,0,0"
                                         ToolTip="Okos szinkronizálás a Client.txt előzményeid alapján (F5)"
                                         Click="SyncButton_Click"/>
+                                <Button x:Name="MapToggleBtn"
+                                        Style="{StaticResource PoeButtonStyle}"
+                                        Content="Map (F7)"
+                                        Margin="6,0,0,0"
+                                        ToolTip="Zóna elhelyezkedés térkép ki/be (F7)"
+                                        Click="MapToggleButton_Click"/>
                                 <Button Style="{StaticResource PoeButtonStyle}"
                                         Content="Next (F4 &gt;)"
                                         Margin="6,0,0,0"
