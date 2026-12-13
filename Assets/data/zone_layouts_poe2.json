@@ -24,7 +24,7 @@
   },
   {
     "areaId": "g1_4",
-    "hint": "Fénylő gyökerek a WP-hez (Una + Tree of Souls). Folyón felfelé Red Vale, gombáknál Grim Tangle.",
+    "hint": "Fénylő gyökerek = Tree of Souls (WP) • Folyón felfelé = Red Vale • Gombacsoportok a földön = Grim Tangle.",
     "nodes": [
       { "label": "Bejárat", "type": "entry", "x": 0.14, "y": 0.78 },
       { "label": "Witch Hut", "type": "opt", "x": 0.24, "y": 0.36 },
@@ -90,7 +90,7 @@
   },
   {
     "areaId": "g1_11",
-    "hint": "Kövesd a pálya szélét: Crowbell (+2 Passive), Farmlands WP bejárat, és Freythorn bejárat!",
+    "hint": "Nézd meg melyik sarokban spawnoltál (lila négyzet)! Útjelző tábla = Farmlands • Döglött tehenek = Crowbell • Szélén = Freythorn.",
     "nodes": [
       { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.74 },
       { "label": "Ritual (Opt)", "type": "opt", "x": 0.48, "y": 0.52 },
@@ -188,7 +188,7 @@
   },
   {
     "areaId": "g2_2",
-    "hint": "Sárga pecsétes kapuk vezetnek Balbalához (Trial of Sekhemas érme), onnan Halani Gates.",
+    "hint": "Sárga pecsétes pergamen-nyom = Balbala (Trial érme) • Ellenkező irány = Halani Gates kijárat.",
     "nodes": [
       { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
       { "label": "Balbala (Ascend)", "type": "boss", "x": 0.54, "y": 0.32 },
@@ -198,7 +198,7 @@
   },
   {
     "areaId": "g2_5_1",
-    "hint": "Nyílt sivatag, keresd a Bone Pits kijáratot a szélén.",
+    "hint": "Földrepedések mutatják az irányt; a Bone Pits kijárat a pálya szélén van.",
     "nodes": [
       { "label": "Bejárat / WP", "type": "wp", "x": 0.16, "y": 0.76 },
       { "label": "Bone Pits", "type": "exit", "x": 0.84, "y": 0.26 }
@@ -244,7 +244,7 @@
   },
   {
     "areaId": "g2_6",
-    "hint": "3 Ancient Seal aktiválása (kék oszlopok) → megnyílik a Titan Grotto, plusz Relic oltár (buff).",
+    "hint": "A bejáratnál lévő óriás kőfejek egyenesen a 3 Ancient Seal kanyonja felé néznek → Titan Grotto.",
     "nodes": [
       { "label": "Bejárat / WP", "type": "wp", "x": 0.14, "y": 0.76 },
       { "label": "3 Ancient Seals", "type": "quest", "x": 0.48, "y": 0.36 },

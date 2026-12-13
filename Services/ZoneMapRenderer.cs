@@ -55,7 +55,10 @@ public class ZoneMapRenderer
     private string _mapsDir = string.Empty;
     private string _lastAreaId = string.Empty;
     private string? _selectedVariantPrefix;
+    private readonly HashSet<string> _excludedVariants = new(StringComparer.OrdinalIgnoreCase);
     private bool _showLegend;
+    private bool _showZoneClue;
+    private MapZoomWindow? _zoomWindow;
 
     private static readonly Brush GridLineBrush = Freeze(Color.FromArgb(0x28, 0x8F, 0x73, 0x47));
     private static readonly Brush RouteLineBrush = Freeze(Color.FromArgb(0xAA, 0xC8, 0xA2, 0x5A));
@@ -120,35 +123,41 @@ public class ZoneMapRenderer
         {
             _lastAreaId = areaKey;
             _selectedVariantPrefix = null;
+            _excludedVariants.Clear();
             _showLegend = false;
+            _showZoneClue = false;
         }
 
         if (_zoneImages.TryGetValue(areaKey, out var allFiles) && allFiles.Count > 0)
         {
-            return RenderRealMinimapLayouts(areaKey, allFiles, panelWidth, onRefreshRequested);
+            return RenderRealMinimapLayouts(page.ZoneName, areaKey, allFiles, panelWidth, onRefreshRequested);
         }
 
         return RenderSchematicFallback(page, areaKey, panelWidth);
     }
 
-    private UIElement RenderRealMinimapLayouts(string areaKey, List<string> allFiles, double panelWidth, Action onRefreshRequested)
+    private UIElement RenderRealMinimapLayouts(string zoneTitle, string areaKey, List<string> allFiles, double panelWidth, Action onRefreshRequested)
     {
         var outer = new StackPanel();
+        string? zoneClueFile = allFiles.FirstOrDefault(f => GetVariantPart(f).StartsWith("x", StringComparison.OrdinalIgnoreCase));
 
-        // Filter which layout variants to show:
-        // - If none selected: show top-level variants (no '_' in variant part, e.g. "g1_11 1", "g1_11 2", "g1_11 x")
-        // - If a variant is selected: if it has sub-variants ("1_1", "1_2"...), show those; otherwise show just the selected image enlarged!
         List<string> displayFiles;
         if (string.IsNullOrEmpty(_selectedVariantPrefix))
         {
             displayFiles = allFiles.Where(f =>
             {
                 string variant = GetVariantPart(f);
-                return !variant.Contains('_') && !variant.Equals("x", StringComparison.OrdinalIgnoreCase);
+                return !variant.Contains('_') &&
+                       !variant.Equals("x", StringComparison.OrdinalIgnoreCase) &&
+                       !_excludedVariants.Contains(variant);
             }).ToList();
 
             if (displayFiles.Count == 0)
-                displayFiles = allFiles.Take(4).ToList();
+            {
+                _excludedVariants.Clear();
+                displayFiles = allFiles.Where(f => !GetVariantPart(f).Contains('_') && !GetVariantPart(f).Equals("x", StringComparison.OrdinalIgnoreCase)).ToList();
+                if (displayFiles.Count == 0) displayFiles = allFiles.Take(4).ToList();
+            }
         }
         else
         {
@@ -156,7 +165,8 @@ public class ZoneMapRenderer
             {
                 string v = GetVariantPart(f);
                 return v.StartsWith(_selectedVariantPrefix + "_", StringComparison.OrdinalIgnoreCase) &&
-                       !v[(_selectedVariantPrefix.Length + 1)..].Contains('_');
+                       !v[(_selectedVariantPrefix.Length + 1)..].Contains('_') &&
+                       !_excludedVariants.Contains(v);
             }).ToList();
 
             if (subVariants.Count > 0)
@@ -171,25 +181,58 @@ public class ZoneMapRenderer
             }
         }
 
-        // Top mini toolbar: status + "Összes" reset + "? Jelmagyarázat"
+        // Top mini toolbar: Zoom + Legend + Zone Clue + Reset
         var header = new DockPanel { Margin = new Thickness(0, 0, 0, 5) };
 
-        var legendBtn = MakeSmallBtn(_showLegend ? "Térkép" : "? Jelmagyarázat", () =>
+        var zoomBtn = MakeSmallBtn("🔍 Nagyítás", () =>
+        {
+            string hintText = _layouts.TryGetValue(areaKey, out var h) ? h.Hint : string.Empty;
+            if (_zoomWindow != null)
+            {
+                try { _zoomWindow.Close(); } catch { }
+            }
+            _zoomWindow = new MapZoomWindow(zoneTitle, allFiles, _mapsDir, hintText, _selectedVariantPrefix);
+            _zoomWindow.Closed += (_, _) => _zoomWindow = null;
+            _zoomWindow.Show();
+        });
+        zoomBtn.Margin = new Thickness(4, 0, 0, 0);
+        DockPanel.SetDock(zoomBtn, Dock.Right);
+        header.Children.Add(zoomBtn);
+
+        var legendBtn = MakeSmallBtn(_showLegend ? "Térkép" : "?", () =>
         {
             _showLegend = !_showLegend;
+            _showZoneClue = false;
             onRefreshRequested();
         });
+        legendBtn.ToolTip = "Jelmagyarázat";
+        legendBtn.Margin = new Thickness(4, 0, 0, 0);
         DockPanel.SetDock(legendBtn, Dock.Right);
         header.Children.Add(legendBtn);
 
-        if (!string.IsNullOrEmpty(_selectedVariantPrefix))
+        if (zoneClueFile != null)
+        {
+            var clueBtn = MakeSmallBtn(_showZoneClue ? "Térkép" : "★ Jelek", () =>
+            {
+                _showZoneClue = !_showZoneClue;
+                _showLegend = false;
+                onRefreshRequested();
+            });
+            clueBtn.ToolTip = "Zóna-specifikus jelmagyarázat";
+            clueBtn.Margin = new Thickness(4, 0, 0, 0);
+            DockPanel.SetDock(clueBtn, Dock.Right);
+            header.Children.Add(clueBtn);
+        }
+
+        if (!string.IsNullOrEmpty(_selectedVariantPrefix) || _excludedVariants.Count > 0)
         {
             var resetBtn = MakeSmallBtn("↺ Összes", () =>
             {
                 _selectedVariantPrefix = null;
+                _excludedVariants.Clear();
                 onRefreshRequested();
             });
-            resetBtn.Margin = new Thickness(0, 0, 5, 0);
+            resetBtn.Margin = new Thickness(4, 0, 0, 0);
             DockPanel.SetDock(resetBtn, Dock.Right);
             header.Children.Add(resetBtn);
         }
@@ -197,21 +240,23 @@ public class ZoneMapRenderer
         header.Children.Add(new TextBlock
         {
             Text = string.IsNullOrEmpty(_selectedVariantPrefix)
-                ? $"🗺 Valódi PoE2 layoutok ({displayFiles.Count} db) – kattints a tiédre nagyításhoz"
-                : $"🗺 Kiválasztott layout: #{_selectedVariantPrefix} (kattints a visszalépéshez)",
+                ? $"🗺 Layoutok ({displayFiles.Count}) • Bal: nagyít • Jobb: kizár"
+                : $"🗺 Layout #{_selectedVariantPrefix} (Jobb klikk = kizárás)",
             Foreground = Freeze(Color.FromRgb(0xE6, 0xC8, 0x8B)),
-            FontSize = 11,
+            FontSize = 10.5,
             FontWeight = FontWeights.SemiBold,
             VerticalAlignment = VerticalAlignment.Center,
             TextTrimming = TextTrimming.CharacterEllipsis
         });
         outer.Children.Add(header);
 
-        if (_showLegend)
+        if (_showLegend || (_showZoneClue && zoneClueFile != null))
         {
-            string legendPath = Path.Combine(_mapsDir, "explanation.jpg");
-            var legendBmp = LoadBitmap(legendPath);
-            if (legendBmp != null)
+            string imgPath = _showZoneClue && zoneClueFile != null
+                ? zoneClueFile
+                : Path.Combine(_mapsDir, "explanation.jpg");
+            var specialBmp = LoadBitmap(imgPath);
+            if (specialBmp != null)
             {
                 outer.Children.Add(new Border
                 {
@@ -220,7 +265,7 @@ public class ZoneMapRenderer
                     CornerRadius = new CornerRadius(3),
                     Child = new Image
                     {
-                        Source = legendBmp,
+                        Source = specialBmp,
                         MaxHeight = 200,
                         Stretch = Stretch.Uniform
                     }
@@ -231,8 +276,8 @@ public class ZoneMapRenderer
         {
             double availW = Math.Max(260, panelWidth - 52);
             int cols = displayFiles.Count == 1 ? 1 : (displayFiles.Count == 2 ? 2 : 3);
-            double tileW = displayFiles.Count == 1 ? Math.Min(300, availW) : Math.Floor((availW - (cols - 1) * 6) / cols);
-            double tileH = displayFiles.Count == 1 ? 260 : 148;
+            double tileW = displayFiles.Count == 1 ? Math.Min(320, availW) : Math.Floor((availW - (cols - 1) * 6) / cols);
+            double tileH = displayFiles.Count == 1 ? 265 : 150;
 
             var wrap = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Center };
             foreach (var file in displayFiles.Take(6))
@@ -260,7 +305,7 @@ public class ZoneMapRenderer
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(3),
                     Cursor = System.Windows.Input.Cursors.Hand,
-                    ToolTip = $"Layout #{variant} – kattints a nagyításhoz / szűréshez",
+                    ToolTip = $"Layout #{variant} • Bal klikk: kiválasztás/nagyítás • Jobb klikk: kizárás",
                     Child = img
                 };
 
@@ -271,7 +316,8 @@ public class ZoneMapRenderer
                 };
                 tile.MouseRightButtonDown += (_, _) =>
                 {
-                    _selectedVariantPrefix = null;
+                    _excludedVariants.Add(variant);
+                    if (_selectedVariantPrefix == variant) _selectedVariantPrefix = null;
                     onRefreshRequested();
                 };
 

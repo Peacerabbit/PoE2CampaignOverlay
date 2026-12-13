@@ -107,7 +107,7 @@ public static class InstallerService
         // Register Windows Uninstall entry (per-user HKCU, no admin required)
         using var key = Registry.CurrentUser.CreateSubKey(UninstallRegPath);
         key.SetValue("DisplayName", AppName);
-        key.SetValue("DisplayVersion", "1.2.1");
+        key.SetValue("DisplayVersion", "1.3.0");
         key.SetValue("Publisher", "PoE2 Campaign Overlay");
         key.SetValue("InstallLocation", installDir);
         key.SetValue("DisplayIcon", iconPath);
