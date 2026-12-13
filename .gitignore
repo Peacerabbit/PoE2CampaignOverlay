@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+config.json
+*.exe
+*.pdb
+*.user
+.vs/
+.vscode/
+design/

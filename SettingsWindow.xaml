@@ -1,0 +1,138 @@
+<Window x:Class="PoE2CampaignOverlay.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PoE2 Campaign Overlay – Beállítások"
+        Width="470"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Topmost="True"
+        Background="#141218"
+        Foreground="#F2ECE0"
+        FontFamily="Segoe UI">
+
+    <Border BorderBrush="{StaticResource PanelBorderGold}" BorderThickness="1.5" Padding="18">
+        <StackPanel>
+            <TextBlock Text="BEÁLLÍTÁSOK"
+                       Foreground="{StaticResource AccentGoldText}"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Margin="0,0,0,12"/>
+
+            <!-- Client.txt path -->
+            <TextBlock Text="PoE2 Client.txt útvonal (üres = automatikus keresés):"
+                       Foreground="{StaticResource MutedText}"
+                       FontSize="12"
+                       Margin="0,0,0,4"/>
+            <Grid Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="ClientLogBox"
+                         Grid.Column="0"
+                         Background="#1E1B24"
+                         Foreground="#F2ECE0"
+                         BorderBrush="#5E4B30"
+                         Padding="6,4"
+                         FontSize="12"/>
+                <Button Grid.Column="1"
+                        Style="{StaticResource PoeButtonStyle}"
+                        Content="Tallózás..."
+                        Margin="6,0,0,0"
+                        Click="BrowseLog_Click"/>
+            </Grid>
+            <TextBlock x:Name="DetectedPathHint"
+                       Text="Aktív log: —"
+                       Foreground="#8A8377"
+                       FontSize="11"
+                       Margin="0,0,0,12"
+                       TextTrimming="CharacterEllipsis"/>
+
+            <!-- Mode & Toggles -->
+            <CheckBox x:Name="ShowOptionalsCheck"
+                      Content="Opcionális mellékfeladatok megjelenítése"
+                      Foreground="#F2ECE0"
+                      Margin="0,0,0,7"/>
+            <CheckBox x:Name="ShowBossTipsCheck"
+                      Content="Boss tippek és megjegyzések megjelenítése"
+                      Foreground="#F2ECE0"
+                      Margin="0,0,0,7"/>
+            <CheckBox x:Name="OnlyWhenPoeActiveCheck"
+                      Content="Csak akkor látszódjon, ha a PoE2 ablak aktív"
+                      Foreground="#F2ECE0"
+                      Margin="0,0,0,7"/>
+            <CheckBox x:Name="ClickThroughCheck"
+                      Content="Átkattintható mód (F6-tal bármikor ki/bekapcsolható)"
+                      Foreground="#F2ECE0"
+                      Margin="0,0,0,7"/>
+            <CheckBox x:Name="ShowTimerCheck"
+                      Content="Act időmérő megjelenítése"
+                      Foreground="#F2ECE0"
+                      Margin="0,0,0,12"/>
+
+            <!-- Sliders -->
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="42"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Átlátszóság:" VerticalAlignment="Center" Foreground="{StaticResource MutedText}"/>
+                <Slider x:Name="OpacitySlider" Grid.Column="1" Minimum="0.4" Maximum="1.0" TickFrequency="0.05" IsSnapToTickEnabled="True" ValueChanged="Slider_Changed"/>
+                <TextBlock x:Name="OpacityValText" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource AccentGoldText}"/>
+            </Grid>
+
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="42"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Betűméret:" VerticalAlignment="Center" Foreground="{StaticResource MutedText}"/>
+                <Slider x:Name="FontSizeSlider" Grid.Column="1" Minimum="11" Maximum="20" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Slider_Changed"/>
+                <TextBlock x:Name="FontSizeValText" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource AccentGoldText}"/>
+            </Grid>
+
+            <!-- Jump to Act -->
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Ugrás Act elejére:" VerticalAlignment="Center" Foreground="{StaticResource MutedText}"/>
+                <ComboBox x:Name="JumpActCombo" Grid.Column="1" Padding="6,4">
+                    <ComboBoxItem Content="(Ne ugorjon – maradjon a jelenlegi lépésen)" Tag="0" IsSelected="True"/>
+                    <ComboBoxItem Content="Act 1 eleje" Tag="1"/>
+                    <ComboBoxItem Content="Act 2 eleje" Tag="2"/>
+                    <ComboBoxItem Content="Act 3 eleje" Tag="3"/>
+                    <ComboBoxItem Content="Act 4 eleje" Tag="4"/>
+                    <ComboBoxItem Content="Act 5 eleje" Tag="5"/>
+                    <ComboBoxItem Content="Act 6 eleje" Tag="6"/>
+                </ComboBox>
+            </Grid>
+
+            <!-- Hotkeys Legend -->
+            <Border Background="#1B1822" BorderBrush="#3E3222" BorderThickness="1" CornerRadius="3" Padding="9,6" Margin="0,0,0,14">
+                <TextBlock Text="F2 Elrejtés/Mutatás  •  F3 Előző  •  F4 Következő  •  F5 Okos Sync  •  F6 Átkattintható"
+                           Foreground="#B8AF9E"
+                           FontSize="11"
+                           TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- Save / Cancel -->
+            <Grid>
+                <Button x:Name="ResetCompletedBtn"
+                        Style="{StaticResource PoeButtonStyle}"
+                        Content="Kész küldik nullázása"
+                        HorizontalAlignment="Left"
+                        ToolTip="Minden kipipált/eltüntetett küldetés visszaállítása (pl. új karakternél)"
+                        Click="ResetCompleted_Click"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource PoeButtonStyle}" Content="Mégse" Width="85" Click="Cancel_Click"/>
+                    <Button Style="{StaticResource PoeButtonStyle}" Content="Mentés" Width="95" Margin="8,0,0,0" Click="Save_Click"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

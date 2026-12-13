@@ -1,0 +1,60 @@
+<Application x:Class="PoE2CampaignOverlay.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnLastWindowClose">
+    <Application.Resources>
+        <!-- Antique Bronze & Obsidian Palette -->
+        <SolidColorBrush x:Key="PanelBorderGold" Color="#8F7347"/>
+        <SolidColorBrush x:Key="PanelBorderInner" Color="#3E3222"/>
+        <SolidColorBrush x:Key="AccentGoldText" Color="#E6C88B"/>
+        <SolidColorBrush x:Key="IvoryText" Color="#F2ECE0"/>
+        <SolidColorBrush x:Key="MutedText" Color="#A69F92"/>
+        <SolidColorBrush x:Key="ButtonBg" Color="#CC1C1815"/>
+        <SolidColorBrush x:Key="ButtonHoverBg" Color="#E62D251C"/>
+        <SolidColorBrush x:Key="ButtonPressedBg" Color="#FF3B2F22"/>
+        <SolidColorBrush x:Key="ButtonBorder" Color="#745D3A"/>
+        <SolidColorBrush x:Key="ButtonHoverBorder" Color="#B8955B"/>
+
+        <Style x:Key="PoeButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource ButtonBg}"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentGoldText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ButtonBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource ButtonHoverBg}"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ButtonHoverBorder}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource ButtonPressedBg}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PoeIconButtonStyle" TargetType="Button" BasedOn="{StaticResource PoeButtonStyle}">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="4,0,0,0"/>
+        </Style>
+    </Application.Resources>
+</Application>

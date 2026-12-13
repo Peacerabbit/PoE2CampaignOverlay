@@ -1,0 +1,3505 @@
+﻿[
+    {
+        "act":  1,
+        "pageInAct":  1,
+        "zoneName":  "Riverbank",
+        "areaId":  "g1_1",
+        "targetAreaId":  "g1_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-001",
+                          "badge":  "Quest",
+                          "text":  "Interact with the Wounded Man to equip your starting weapon, then break open the chests scattered around Riverbank for early gear and gem loot.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-002",
+                          "badge":  "Kill",
+                          "text":  "Defeat the Bloated Miller, then head into Clearfell Encampment.",
+                          "reward":  "",
+                          "tip":  "Boss tip: A slow tutorial-tier fight — nothing here should threaten a fresh character.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  2,
+        "zoneName":  "Clearfell Encampment",
+        "areaId":  "g1_town",
+        "targetAreaId":  "g1_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-003",
+                          "badge":  "Quest",
+                          "text":  "Talk to Renly in town for your first skill gem, then continue on to Clearfell.",
+                          "reward":  "Skill Gem (Level 1)",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  3,
+        "zoneName":  "Clearfell",
+        "areaId":  "g1_2",
+        "targetAreaId":  "g1_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-005",
+                          "badge":  "Kill",
+                          "text":  "Defeat Beira of the Rotten Pack in the northern part of the zone.",
+                          "reward":  "+10% Cold Resistance",
+                          "tip":  "Boss tip: Straightforward pack fight — clear the smaller wolves first so Beira herself doesn\u0027t get to fight alongside backup.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-046",
+                          "badge":  "Conquerors • Quest",
+                          "text":  "Free Varric from the caged caravan guarded by Count Geonor\u0027s Court Guards. He moves to Clearfell Encampment and leads the league\u0027s army quests from there.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-006",
+                          "badge":  "Pick up",
+                          "text":  "Kill The Devourer at Mud Burrow for a skill gem, and grab another from the Mysterious Campsite\u0027s Abandoned Stash.",
+                          "reward":  "Skill Gem (Level 2), Skill Gem (Level 1)",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  4,
+        "zoneName":  "Clearfell Encampment",
+        "areaId":  "g1_town",
+        "targetAreaId":  "g1_4",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-007",
+                          "badge":  "Quest",
+                          "text":  "Return to Renly in town for a support gem, then head into The Grelwood.",
+                          "reward":  "Support Gem (Level 1)",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  5,
+        "zoneName":  "The Grelwood",
+        "areaId":  "g1_4",
+        "targetAreaId":  "g1_5",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-008",
+                          "badge":  "Waypoint",
+                          "text":  "Track down Una in The Grelwood and speak with her, then activate the waypoint.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-009",
+                          "badge":  "Pick up",
+                          "text":  "Preview the waypoints in Grim Tangle and The Red Vale, defeat Gerung, the Brambleghast for a gem, and check the hut with the cauldron — decent flasks, plus Areagne nearby.",
+                          "reward":  "Skill Gem (Level 2), Support Gem (Level 1)",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  6,
+        "zoneName":  "The Red Vale",
+        "areaId":  "g1_5",
+        "targetAreaId":  "g1_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-010",
+                          "badge":  "Waypoint",
+                          "text":  "Find the three Obelisks of Rust scattered around The Red Vale and loot the Runed Girdle from each.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-011",
+                          "badge":  "Kill",
+                          "text":  "Defeat the Rust King, who appears at the final obelisk, then return to town.",
+                          "reward":  "Skill Gem (Level 3)",
+                          "tip":  "Boss tip: Kite him through the surrounding trash — his own attacks tend to clear it for you, which is safer than trading hits directly.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  7,
+        "zoneName":  "Clearfell Encampment",
+        "areaId":  "g1_town",
+        "targetAreaId":  "g1_4",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-012",
+                          "badge":  "Quest",
+                          "text":  "Speak to Renly for the Runed Spikes, then head back to The Grelwood.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  8,
+        "zoneName":  "The Grelwood",
+        "areaId":  "g1_4",
+        "targetAreaId":  "g1_6",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-013",
+                          "badge":  "Quest",
+                          "text":  "Activate all three Runic Seals in The Grelwood to free the Hooded One from the Tree of Souls, then talk to Una.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  9,
+        "zoneName":  "Grim Tangle",
+        "areaId":  "g1_6",
+        "targetAreaId":  "g1_7",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-014",
+                          "badge":  "Quest",
+                          "text":  "Head straight to Grim Tangle and summon Una there. Since 1.0 you no longer have to go back to town to speak to her first.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-016",
+                          "badge":  "Kill",
+                          "text":  "Defeat the Rotten Druid for a support gem, then follow the caskets toward the Cemetery of the Eternals.",
+                          "reward":  "Support Gem (Level 1)",
+                          "tip":  "Boss tip: A fungal brawler in a cramped, hazard-choked arena — stay mobile and dodge the ground-telegraphed attacks rather than trading hits at range.",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  10,
+        "zoneName":  "Cemetery of the Eternals",
+        "areaId":  "g1_7",
+        "targetAreaId":  "g1_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-017",
+                          "badge":  "Quest",
+                          "text":  "Speak to Lachlann the Lost.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-018",
+                          "badge":  "Pick up",
+                          "text":  "The Ancient Ruins near the checkpoint sarcophagus hold a ring.",
+                          "reward":  "Iron or Lazuli Ring",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a1-047",
+                          "badge":  "Conquerors • Quest",
+                          "text":  "Forged in Blood: in the Mausoleum of the Praetor, hit the switch on the pillar outside the locked Blood Basin room, then take the Reforging Hammer inside.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-019",
+                          "badge":  "Kill",
+                          "text":  "Clear the Mausoleum of the Praetor, defeat Draven for a Key Piece, then return to town to hand it in.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Mostly a positioning fight — give his heavier swings room rather than trying to facetank them.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  11,
+        "zoneName":  "Clearfell Encampment",
+        "areaId":  "g1_town",
+        "targetAreaId":  "g1_7",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-048",
+                          "badge":  "Conquerors • Quest",
+                          "text":  "Give Varric the Reforging Hammer. He sets up his Reforging Bench, which you need to use Forgemarks. Reforge once, then talk to him again.",
+                          "reward":  "Crimson Copper, Level 8 weapon",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  12,
+        "zoneName":  "Cemetery of the Eternals",
+        "areaId":  "g1_7",
+        "targetAreaId":  "g1_11",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-020",
+                          "badge":  "Pick up",
+                          "text":  "The hidden Forgotten Riches cache (look for a switch) has a support gem and some gold.",
+                          "reward":  "Support Gem (Level 1)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a1-021",
+                          "badge":  "Kill",
+                          "text":  "Clear the Tomb of the Consort, defeat Asinia for the second Key Piece, then return to town to hand it in.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Watch for her ranged volleys between melee openings — close the gap during the recovery window rather than mid-cast.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-022",
+                          "badge":  "Pick up",
+                          "text":  "The hidden Haunted Treasure area has a support gem.",
+                          "reward":  "Support Gem (Level 1)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a1-023",
+                          "badge":  "Quest",
+                          "text":  "Open the Memorial Gate next to Lachlann.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-024",
+                          "badge":  "Kill",
+                          "text":  "Defeat Lachlann and loot his ring.",
+                          "reward":  "Skill Gem (Level 3)",
+                          "tip":  "Boss tip: His moveset ramps up the longer the fight runs — treat this as a fight to end quickly rather than one to out-sustain.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  13,
+        "zoneName":  "Hunting Grounds",
+        "areaId":  "g1_11",
+        "targetAreaId":  "g1_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-025",
+                          "badge":  "Waypoint",
+                          "text":  "Push on to Hunting Grounds and activate the waypoint.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  14,
+        "zoneName":  "Clearfell Encampment",
+        "areaId":  "g1_town",
+        "targetAreaId":  "g1_11",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-026",
+                          "badge":  "Quest",
+                          "text":  "Return to town — speak to Finn, Una, and the Hooded One. Identify becomes available from here on.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  15,
+        "zoneName":  "Hunting Grounds",
+        "areaId":  "g1_11",
+        "targetAreaId":  "g1_12",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-027",
+                          "badge":  "Quest",
+                          "text":  "Head to Hunting Grounds and find Delwyn further into the zone.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-028",
+                          "badge":  "Kill",
+                          "text":  "Defeat The Crowbell.",
+                          "reward":  "+2 Skill Points",
+                          "tip":  "Boss tip: Its slam attacks can one-shot an underleveled character — respect the telegraph. It also flees at low health, so be ready to chase rather than expecting it to stand and die.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-029",
+                          "badge":  "Pick up",
+                          "text":  "Preview the waypoints in Freythorn and Ogham Farmlands, and check the small ritual event for a support gem.",
+                          "reward":  "Support Gem (Level 1)",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  16,
+        "zoneName":  "Freythorn",
+        "areaId":  "g1_12",
+        "targetAreaId":  "g1_13_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-030",
+                          "badge":  "Quest",
+                          "text":  "Activate all three small Ritual Altars in Freythorn.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-031",
+                          "badge":  "Kill",
+                          "text":  "Defeat The King in the Mists at the big Ritual Altar.",
+                          "reward":  "+30 Spirit, Spirit Gem (Level 4)",
+                          "tip":  "Boss tip: Second phase leans on totem summons and curses — clear the totems quickly and keep moving rather than getting locked down.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-032",
+                          "badge":  "Pick up",
+                          "text":  "Cleanse any Ominous Altars you find and claim a charm (ruby, sapphire, or topaz) from Finn.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  17,
+        "zoneName":  "Ogham Farmlands",
+        "areaId":  "g1_13_1",
+        "targetAreaId":  "g1_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-033",
+                          "badge":  "Quest",
+                          "text":  "Head to Ogham Farmlands, find Una\u0027s Lute Box near the checkpoint, and collect Una\u0027s Lute.",
+                          "reward":  "+2 Skill Points",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  18,
+        "zoneName":  "Clearfell Encampment",
+        "areaId":  "g1_town",
+        "targetAreaId":  "g1_13_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-034",
+                          "badge":  "Quest",
+                          "text":  "Return to town and hand Una\u0027s Lute to Una.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  19,
+        "zoneName":  "Ogham Farmlands",
+        "areaId":  "g1_13_1",
+        "targetAreaId":  "g1_13_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-035",
+                          "badge":  "Pick up",
+                          "text":  "The rare dogs in the crop circle drop a skill gem.",
+                          "reward":  "Skill Gem (Level 4)",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  20,
+        "zoneName":  "Ogham Village",
+        "areaId":  "g1_13_2",
+        "targetAreaId":  "g1_14",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-036",
+                          "badge":  "Vendor",
+                          "text":  "Head into Ogham Village — on your first character only, the Smithing Tools in the smithing house unlock the Salvage Bench for good.",
+                          "reward":  "Salvage Bench",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-037",
+                          "badge":  "Pick up",
+                          "text":  "The Blacksmith\u0027s Chest in the same house holds a Blank Rune and an Artificer\u0027s Orb.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a1-038",
+                          "badge":  "Kill",
+                          "text":  "Defeat The Executioner, who mostly fights in the northern part of the village.",
+                          "reward":  "Support Gem (Level 1)",
+                          "tip":  "Boss tip: Everything here is manageable except the Guillotine — get off the marked circle before it drops, since it\u0027s close to a one-shot. Clear ranged adds quickly so their fire zones don\u0027t eat your dodge room.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-039",
+                          "badge":  "Quest",
+                          "text":  "Head upstairs, pull the lever, and speak to Leitis.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  21,
+        "zoneName":  "The Manor Ramparts",
+        "areaId":  "g1_14",
+        "targetAreaId":  "g1_15",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-040",
+                          "badge":  "Pick up",
+                          "text":  "Pull the rope on the hanging man near the checkpoint for a hidden support gem.",
+                          "reward":  "Support Gem (Level 1)",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  22,
+        "zoneName":  "Ogham Manor",
+        "areaId":  "g1_15",
+        "targetAreaId":  "g1_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-041",
+                          "badge":  "Quest",
+                          "text":  "Head into Ogham Manor.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-042",
+                          "badge":  "Kill",
+                          "text":  "Defeat Candlemass on the first floor.",
+                          "reward":  "+20 Maximum Life",
+                          "tip":  "Boss tip: Read the Psalm of Madness plaque at the altar on the first floor to summon him — easy to miss since it\u0027s off the critical path. Drops an essence and a double-resistance belt worth grabbing.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-043",
+                          "badge":  "Travel",
+                          "text":  "Descend through the manor — each floor alternates direction from the one above it.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a1-044",
+                          "badge":  "Boss",
+                          "text":  "Defeat Geonor, the Act 1 boss, then return to town.",
+                          "reward":  "",
+                          "tip":  "Boss tip: His second phase telegraphs a sword slam — roll under it rather than away from it. A cold effect timed for the start of phase 2 chills him and buys extra breathing room.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  1,
+        "pageInAct":  23,
+        "zoneName":  "Clearfell Encampment",
+        "areaId":  "g1_town",
+        "targetAreaId":  "g2_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a1-045",
+                          "badge":  "Quest",
+                          "text":  "Speak to every NPC in town, then talk to the Hooded One to receive \"Follow the Beast\u0027s Trail.\" Act 1 complete.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  1,
+        "zoneName":  "Vastiri Outskirts",
+        "areaId":  "g2_1",
+        "targetAreaId":  "g2_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-001",
+                          "badge":  "Quest",
+                          "text":  "Talk to the Hooded One to begin Act 2.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-002",
+                          "badge":  "Kill",
+                          "text":  "Kill Rathbreaker.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Everything here telegraphs with a clear wind-up — the four-hit combo and the triple shockwave both end in a ground smash, so hold your dodge for the finisher.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-060",
+                          "badge":  "Pick up",
+                          "text":  "Devastated Camp — loot it for a Support Gem (Level 2).",
+                          "reward":  "Support Gem (Level 2)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-003",
+                          "badge":  "Quest",
+                          "text":  "Return to where you started and talk to Zarka.",
+                          "reward":  "Skill Gem (Level 5)",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  2,
+        "zoneName":  "The Ardura Caravan",
+        "areaId":  "g2_town",
+        "targetAreaId":  "g2_10_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-004",
+                          "badge":  "Quest",
+                          "text":  "Speak with the Hooded One, then Sekhema Asala — she needs talking to twice.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-005",
+                          "badge":  "Quest",
+                          "text":  "Head out to the Halani Gates entrance and talk to Sekhema Asala, then return to the Caravan and talk to her again before moving on.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  3,
+        "zoneName":  "Mawdun Quarry",
+        "areaId":  "g2_10_1",
+        "targetAreaId":  "g2_10_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-006",
+                          "badge":  "Travel",
+                          "text":  "Head into Mawdun Quarry.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-007",
+                          "badge":  "Pick up",
+                          "text":  "Faridun War Cache.",
+                          "reward":  "Artificer\u0027s Orb",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  4,
+        "zoneName":  "Mawdun Mine",
+        "areaId":  "g2_10_2",
+        "targetAreaId":  "g2_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-008",
+                          "badge":  "Travel",
+                          "text":  "Enter Mawdun Mine — the layout is a static diamond. Head north from your spawn toward the top corner, and use the railroad tracks at intersections to stay on the critical path.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-009",
+                          "badge":  "Kill",
+                          "text":  "Kill Rudja, the Dread Engineer — his drop is random loot, not a guaranteed gem.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Track her grenades and the flamethrower spin separately — when she straps a grenade to her sword and charges, that\u0027s her hardest hit in the fight, so prioritize dodging it over everything else.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-010",
+                          "badge":  "Pick up",
+                          "text":  "Munitions Bunker.",
+                          "reward":  "Skill Gem (Level 6)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-011",
+                          "badge":  "Quest",
+                          "text":  "Free Risu from the cage, then return to town.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  5,
+        "zoneName":  "Traitor\u0027s Passage",
+        "areaId":  "g2_2",
+        "targetAreaId":  "g2_3a",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-012",
+                          "badge":  "Quest",
+                          "text":  "Interact with the Ancient Seal door.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-013",
+                          "badge":  "Kill",
+                          "text":  "Kill Balbala, the Traitor — skippable, but this is your first chance at the Djinn Barya you\u0027ll need to access the Trial of the Sekhemas later (there\u0027s a backup chance in Deshar if you skip it).",
+                          "reward":  "Djinn Barya",
+                          "tip":  "Boss tip: Most guides skip this fight — but it\u0027s your earliest shot at the Djinn Barya, not just loot. She vanishes into a poison cloud partway through; you have to find her inside it to end the phase.",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-014",
+                          "badge":  "Pick up",
+                          "text":  "Bell Chest — random loot, including Skill Gems (Level 6).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  6,
+        "zoneName":  "The Halani Gates",
+        "areaId":  "g2_3a",
+        "targetAreaId":  "g2_5_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-015",
+                          "badge":  "Quest",
+                          "text":  "Summon Asala to open the gates, then loot the command tents.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-016",
+                          "badge":  "Kill",
+                          "text":  "Kill Jamanra, the Risen King — his first appearance, not the act\u0027s final boss.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Everything here has a clear charge-up or pose before it fires — this fight rewards patience over reaction speed.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-017",
+                          "badge":  "Kill",
+                          "text":  "Kill L\u0027Im, the Impaler, at the Ancient Gates — part of the same Trail of Corruption questline as Jamanra.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Every attack punishes standing still — the pause before his spear thrust is also your best window to land a hit.",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-018",
+                          "badge":  "Travel",
+                          "text":  "Return to the Ardura Caravan.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  7,
+        "zoneName":  "Mastodon Badlands",
+        "areaId":  "g2_5_1",
+        "targetAreaId":  "g2_5_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-019",
+                          "badge":  "Travel",
+                          "text":  "Head to Mastodon Badlands — do this zone and the Bone Pits before Keth so Kabala drops a Level 7 gem.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-020",
+                          "badge":  "Pick up",
+                          "text":  "Shrine of Bones.",
+                          "reward":  "Support Gem (Level 2)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-020a",
+                          "badge":  "Quest",
+                          "text":  "Find the Lightless Passage and explore it to the Well of Souls, then use the Well. This is the optional quest The Well of Souls: it unlocks revealing Desecrated modifiers, which Abyss crafting needs. The Passage has a waypoint.",
+                          "reward":  "Well of Souls unlocked: reveal Desecrated modifiers",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-026",
+                          "badge":  "Pick up",
+                          "text":  "Preserved Witness — found in the Lightless Passage, off the Well of Souls.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-021",
+                          "badge":  "Travel",
+                          "text":  "Hug the wall until you find the Bone Pits entrance.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  8,
+        "zoneName":  "The Bone Pits",
+        "areaId":  "g2_5_2",
+        "targetAreaId":  "g2_4_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-023",
+                          "badge":  "Pick up",
+                          "text":  "Loot the Effigy at the checkpoint.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-024",
+                          "badge":  "Kill",
+                          "text":  "Kill hyenas until the Sun Clan Relic drops.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-025",
+                          "badge":  "Kill",
+                          "text":  "Kill Iktab, the Deathlord and Ekbab, Ancient Steed — loot the Mastodon Tusks from the fight and turn them in for the quest reward.",
+                          "reward":  "Support Gem (Level 1)",
+                          "tip":  "Boss tip: Splitting attention between Iktab\u0027s ranged hazards and Ekbab\u0027s melee pressure is the real fight — don\u0027t get pinned in a marked zone while Ekbab closes in.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  9,
+        "zoneName":  "Keth",
+        "areaId":  "g2_4_1",
+        "targetAreaId":  "g2_4_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-027",
+                          "badge":  "Travel",
+                          "text":  "Run the outside edges of Keth to find the Venom Pit.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-029",
+                          "badge":  "Kill",
+                          "text":  "Kill snakes until the Kabala Clan Relic drops.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-030",
+                          "badge":  "Pick up",
+                          "text":  "Abandoned Prayer — a magic amulet.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-031",
+                          "badge":  "Kill",
+                          "text":  "Kill Kabala, Constrictor Queen, in the Venom Pit.",
+                          "reward":  "+2 Skill Points, Skill Gem (Level 7)",
+                          "tip":  "Boss tip: Her channeled snake-summon is your best punish window — she\u0027s completely immobile for it. The bone walls in the Venom Pit are breakable and double as cover.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  10,
+        "zoneName":  "The Lost City",
+        "areaId":  "g2_4_2",
+        "targetAreaId":  "g2_4_3",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-032",
+                          "badge":  "Kill",
+                          "text":  "Kill the Ninth Treasure of Keth — drops a jewel.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-033",
+                          "badge":  "Pick up",
+                          "text":  "Golden Tomb.",
+                          "reward":  "Spirit Gem (Level 7)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-034",
+                          "badge":  "Travel",
+                          "text":  "Cross the V-shaped bridge toward Buried Shrines.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  11,
+        "zoneName":  "Buried Shrines",
+        "areaId":  "g2_4_3",
+        "targetAreaId":  "g2_4_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-035",
+                          "badge":  "Pick up",
+                          "text":  "Guarded sarcophagus.",
+                          "reward":  "Lesser Jeweller\u0027s Orb",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-036",
+                          "badge":  "Pick up",
+                          "text":  "Choose an Offering.",
+                          "reward":  "Resistance ring (your choice): an unidentified ring for each resistance",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-037",
+                          "badge":  "Travel",
+                          "text":  "Descend through the Vestibule toward the Halani Shrine — this leads into the Heart of Keth.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  12,
+        "zoneName":  "The Heart of Keth",
+        "areaId":  "g2_4_1",
+        "targetAreaId":  "g2_6",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-038",
+                          "badge":  "Kill",
+                          "text":  "Kill Azarian, the Forsaken Son.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Almost every attack leaves him open right after it lands — staying mobile through the wind-up and punishing the recovery is the whole fight.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-039",
+                          "badge":  "Quest",
+                          "text":  "Speak with the Water Goddess and ignite the Goddess Essence of Water.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  13,
+        "zoneName":  "Valley of the Titans",
+        "areaId":  "g2_6",
+        "targetAreaId":  "g2_7",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-040",
+                          "badge":  "Quest",
+                          "text":  "Grab the waypoint, then find the three Ancient Seals around the perimeter.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-041",
+                          "badge":  "Quest",
+                          "text":  "Place the seals at the Relic Altar to reveal the Medallion.",
+                          "reward":  "+1 Charm Slot, Charm buff (your choice, changeable later): 30% increased Charm Charges Gained or 30% increased Charm Effect Duration",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-042",
+                          "badge":  "Travel",
+                          "text":  "Enter the Titan Grotto.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  14,
+        "zoneName":  "The Titan Grotto",
+        "areaId":  "g2_7",
+        "targetAreaId":  "g2_8",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-043",
+                          "badge":  "Kill",
+                          "text":  "Kill Zalmarath, the Colossus — loot the Flame Ruby.",
+                          "reward":  "",
+                          "tip":  "Boss tip: He never leaves his spot, but every attack reaches most of the arena — reposition after each smash rather than trying to out-range him.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-044",
+                          "badge":  "Pick up",
+                          "text":  "Titan\u0027s Sword — a random lesser rune.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  15,
+        "zoneName":  "Deshar",
+        "areaId":  "g2_8",
+        "targetAreaId":  "g2_9_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-046",
+                          "badge":  "Quest",
+                          "text":  "Find Fallen Dekhara\u0027s final letter, on a corpse near the tower.",
+                          "reward":  "+2 Skill Points",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-047",
+                          "badge":  "Quest",
+                          "text":  "Deliver the letter from Lihl Lima to Shambrin.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-048",
+                          "badge":  "Kill",
+                          "text":  "Forgotten Corpses — kill the Watchful Twins (Hunin and Mugin) — a backup Djinn Barya is here (around Level 28) if you skipped Balbala earlier.",
+                          "reward":  "Djinn Barya",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a2-049",
+                          "badge":  "Pick up",
+                          "text":  "The Unremembered.",
+                          "reward":  "Artificer\u0027s Orb",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  16,
+        "zoneName":  "Path of Mourning",
+        "areaId":  "g2_9_1",
+        "targetAreaId":  "g2_9_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-050",
+                          "badge":  "Travel",
+                          "text":  "Head to the opposite side of the zone.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-051",
+                          "badge":  "Pick up",
+                          "text":  "Hushed Urn.",
+                          "reward":  "Support Gem (Level 2)",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  17,
+        "zoneName":  "The Spires of Deshar",
+        "areaId":  "g2_9_2",
+        "targetAreaId":  "g2_13",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-052",
+                          "badge":  "Pick up",
+                          "text":  "Interact with the Sisters of Garukhan shrine.",
+                          "reward":  "+10% Lightning Resistance",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-053",
+                          "badge":  "Kill",
+                          "text":  "Kill Tor Gul, the Defiler — unlocks the Ascent to Power quest.",
+                          "reward":  "",
+                          "tip":  "Boss tip: A genuinely difficult fight by this point in the campaign — go in with your Lightning Resistance capped, not just topped up. His charged skull slam leaves him vulnerable for an extended window afterward.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  18,
+        "zoneName":  "Trial of the Sekhemas",
+        "areaId":  "g2_13",
+        "targetAreaId":  "g2_12",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-054",
+                          "badge":  "Trial",
+                          "text":  "Enter the Trial of the Sekhemas using your Djinn Barya.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-055",
+                          "badge":  "Trial",
+                          "text":  "Room priority: Ritual, then Chalice, then Hourglass, then Gauntlet — this order balances room safety against speed.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-056",
+                          "badge":  "Quest",
+                          "text":  "Ascend to your first Ascendancy.",
+                          "reward":  "Uncut Spirit Gem (first Rattlecage kill)",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  19,
+        "zoneName":  "The Dreadnought",
+        "areaId":  "g2_12",
+        "targetAreaId":  "g2_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-057",
+                          "badge":  "Boss",
+                          "text":  "Kill Jamanra, the Abomination — Act 2\u0027s real final boss. Completes the Trail of Corruption questline.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Phase 2 adds tornadoes and homing pylons on top of everything from phase 1 — don\u0027t let pylons box you in against the arena edge.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  2,
+        "pageInAct":  20,
+        "zoneName":  "The Ardura Caravan",
+        "areaId":  "g2_town",
+        "targetAreaId":  "g3_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a2-058",
+                          "badge":  "Quest",
+                          "text":  "Return to the Ardura Caravan and finish the closing conversations with the Hooded One and Sekhema Asala.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a2-059",
+                          "badge":  "Travel",
+                          "text":  "Head onward to Act 3.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  1,
+        "zoneName":  "Sandswept Marsh",
+        "areaId":  "g3_1",
+        "targetAreaId":  "g3_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-001",
+                          "badge":  "Quest",
+                          "text":  "Talk to the Hooded One to begin Act 3.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-002",
+                          "badge":  "Kill",
+                          "text":  "Kill Rootdredge for a Skill Gem (Level 9).",
+                          "reward":  "Skill Gem (Level 9)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-003",
+                          "badge":  "Pick up",
+                          "text":  "Basket at the Orok Campsite — a Lesser Jeweller\u0027s Orb.",
+                          "reward":  "Lesser Jeweller\u0027s Orb",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-004",
+                          "badge":  "Pick up",
+                          "text":  "Loot the hanging-tree corpse for a magic ring and another Skill Gem (Level 9).",
+                          "reward":  "Magic Ring, Skill Gem (Level 9)",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  2,
+        "zoneName":  "Ziggurat Encampment",
+        "areaId":  "g3_town",
+        "targetAreaId":  "g3_3",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-005",
+                          "badge":  "Travel",
+                          "text":  "Enter Ziggurat Encampment.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-006",
+                          "badge":  "Quest",
+                          "text":  "Talk to Alva, Oswald, and the Hooded One.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  3,
+        "zoneName":  "Jungle Ruins",
+        "areaId":  "g3_3",
+        "targetAreaId":  "g3_4",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-007",
+                          "badge":  "Travel",
+                          "text":  "Leave through the top exit into the Jungle Ruins.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-009",
+                          "badge":  "Pick up",
+                          "text":  "Clear the Vaal Beacon pack here (1 of 6 Fate of the Vaal beacons in Act 3) — lights a crystal toward the Vaal Ruins portal.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-010",
+                          "badge":  "Kill",
+                          "text":  "Kill Mighty Silverfist.",
+                          "reward":  "+2 Skill Points",
+                          "tip":  "Boss tip: Dodge his slam sideways, not backwards — the shockwave travels along the attack direction. Stay behind the ape; watch for the untelegraphed roll.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-011",
+                          "badge":  "Quest",
+                          "text":  "Find Servi\u0027s Son at the Jungle Grave (ravaged corpse) — Servi gives a rare belt of your choice.",
+                          "reward":  "Rare belt (your choice): Rare Rawhide Belt or Linen Belt",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-012",
+                          "badge":  "Vendor",
+                          "text":  "Troubled Camp (Gwendolyn Albright) — guaranteed rare gloves.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  4,
+        "zoneName":  "The Venom Crypts",
+        "areaId":  "g3_4",
+        "targetAreaId":  "g3_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-014",
+                          "badge":  "Travel",
+                          "text":  "Grab the waypoint near the Venom Crypts entrance, then enter The Venom Crypts.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-015",
+                          "badge":  "Pick up",
+                          "text":  "Clear the Vaal Beacon pack here (2 of 6).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-016",
+                          "badge":  "Pick up",
+                          "text":  "Sarcophagus event — guaranteed Level 3 Support Gem.",
+                          "reward":  "Support Gem (Level 3)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-017",
+                          "badge":  "Pick up",
+                          "text":  "Find the corpse and loot the Orok Poison, then head to the safe zone A Reprieve.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  5,
+        "zoneName":  "Ziggurat Encampment",
+        "areaId":  "g3_town",
+        "targetAreaId":  "g3_2_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-019",
+                          "badge":  "Quest",
+                          "text":  "Town portal back and hand the Orok Poison to Servi — permanent choice.",
+                          "reward":  "Artificer\u0027s Orb",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  6,
+        "zoneName":  "Infested Barrens",
+        "areaId":  "g3_2_1",
+        "targetAreaId":  "g3_5",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-020",
+                          "badge":  "Travel",
+                          "text":  "Head to the Infested Barrens via the Jungle Ruins.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-021",
+                          "badge":  "Quest",
+                          "text":  "Find and talk to Alva, and take the waypoint near her.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-022",
+                          "badge":  "Pick up",
+                          "text":  "Clear the Vaal Beacon pack here (3 of 6).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-023",
+                          "badge":  "Vendor",
+                          "text":  "Troubled Camp (Sebastian Carroway) — guaranteed rare boots.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  7,
+        "zoneName":  "Chimeral Wetlands",
+        "areaId":  "g3_5",
+        "targetAreaId":  "g3_10_airlock",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-024",
+                          "badge":  "Travel",
+                          "text":  "Enter the Chimeral Wetlands.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-025",
+                          "badge":  "Pick up",
+                          "text":  "Clear the Vaal Beacon pack here (4 of 6).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-026",
+                          "badge":  "Pick up",
+                          "text":  "Ravaged Camp — Lost Temple Logbook (reveals the Temple of Chaos) plus a gold chest with guaranteed rare armour.",
+                          "reward":  "Rare Armour",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-027",
+                          "badge":  "Pick up",
+                          "text":  "Toxic Bloom point of interest (Noxious Behemoth) — a magic amulet.",
+                          "reward":  "Magic Amulet",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-028",
+                          "badge":  "Pick up",
+                          "text":  "League mechanic in the zone — Skill Gem (Level 9).",
+                          "reward":  "Skill Gem (Level 9)",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  8,
+        "zoneName":  "Temple of Chaos",
+        "areaId":  "g3_10_airlock",
+        "targetAreaId":  "g3_5",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-029",
+                          "badge":  "Waypoint",
+                          "text":  "Enter the Temple of Chaos, take the waypoint, then return — you\u0027ll come back for your second Ascendancy once you have an Inscribed Ultimatum.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  9,
+        "zoneName":  "Chimeral Wetlands",
+        "areaId":  "g3_5",
+        "targetAreaId":  "g3_6_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-030",
+                          "badge":  "Kill",
+                          "text":  "Kill Xyclucian, the Chimera, and loot the Inscribed Ultimatum.",
+                          "reward":  "Inscribed Ultimatum",
+                          "tip":  "Boss tip: Chimera at the wetlands exit — break the pillars while it\u0027s perched for a long stun, and fight from behind. Loot the Inscribed Ultimatum, then push into Jiquani\u0027s Machinarium.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  10,
+        "zoneName":  "Jiquani\u0027s Machinarium",
+        "areaId":  "g3_6_1",
+        "targetAreaId":  "g3_10_airlock",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-031",
+                          "badge":  "Travel",
+                          "text":  "Enter Jiquani\u0027s Machinarium behind the Chimera.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  11,
+        "zoneName":  "Trial of Chaos",
+        "areaId":  "g3_10_airlock",
+        "targetAreaId":  "g3_6_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-032",
+                          "badge":  "Trial",
+                          "text":  "When ready, use the Inscribed Ultimatum at the Trial of Chaos entrance for your second Ascendancy.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-033",
+                          "badge":  "Quest",
+                          "text":  "Complete the trial and ascend to your second Ascendancy.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  12,
+        "zoneName":  "Jiquani\u0027s Machinarium",
+        "areaId":  "g3_6_1",
+        "targetAreaId":  "g3_6_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-034",
+                          "badge":  "Quest",
+                          "text":  "Summon and talk to Alva.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-035",
+                          "badge":  "Pick up",
+                          "text":  "Loot a Small Soul Core and use it on the Stone Altar next to Alva.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-036",
+                          "badge":  "Pick up",
+                          "text":  "Loot the remaining Small Soul Cores (4 total) — one opens Jiquani\u0027s Sanctum; extras open the optional Blackjaw door or a secret loot room.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-037",
+                          "badge":  "Kill",
+                          "text":  "Open the Blackjaw door, kill Blackjaw, the Remnant, and use the Flame Core — worth it for the permanent +10% Fire Resistance.",
+                          "reward":  "+10% Fire Resistance",
+                          "tip":  "Boss tip: Optional but permanent +10% Fire Resistance — worth the soul core. Fight from behind; respect slam combos and flame breath as he amps up.",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  13,
+        "zoneName":  "Jiquani\u0027s Sanctum",
+        "areaId":  "g3_6_2",
+        "targetAreaId":  "g3_3",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-038",
+                          "badge":  "Travel",
+                          "text":  "Open another door and enter Jiquani\u0027s Sanctum.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-039",
+                          "badge":  "Quest",
+                          "text":  "Summon and talk to Alva.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-040",
+                          "badge":  "Quest",
+                          "text":  "Loot 2 Medium Soul Cores and place them in the Generators.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-041",
+                          "badge":  "Kill",
+                          "text":  "Return to the start, click the Large Soul Core, and kill Zicoatl, Warden of the Core — loot the core.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Warden of the Core — clear the generators first so you aren\u0027t fighting on a half-powered floor. Past half life, leave the lightning grid lines.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-042",
+                          "badge":  "Pick up",
+                          "text":  "Clear the Vaal Beacon pack here (5 of 6).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  14,
+        "zoneName":  "Jungle Ruins",
+        "areaId":  "g3_3",
+        "targetAreaId":  "g3_2_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-043",
+                          "badge":  "Quest",
+                          "text":  "Town portal to the Jungle Ruins and use the Large Soul Core on the Stone Altar to resurface the Matlan Waterways entrance.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  15,
+        "zoneName":  "The Matlan Waterways",
+        "areaId":  "g3_2_2",
+        "targetAreaId":  "g3_7",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-044",
+                          "badge":  "Travel",
+                          "text":  "Enter The Matlan Waterways.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-045",
+                          "badge":  "Kill",
+                          "text":  "Narag\u0027s Hut — kill Narag of the Vile Word for a rare weapon and a Blacksmith\u0027s Whetstone.",
+                          "reward":  "Rare Weapon, Blacksmith\u0027s Whetstone",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-046",
+                          "badge":  "Quest",
+                          "text":  "Walk over the pressure pads (about 6–8 per layout) — they auto-activate on contact — and proceed to the end of the zone.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-047",
+                          "badge":  "Pick up",
+                          "text":  "Clear the final Vaal Beacon pack here (6 of 6) — energising it opens the portal to the Vaal Ruins.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-048",
+                          "badge":  "Quest",
+                          "text":  "Ravaged corpse at the Azak Bog entrance — summon Servi for an unidentified rare belt.",
+                          "reward":  "Rare Belt",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  16,
+        "zoneName":  "Azak Bog",
+        "areaId":  "g3_7",
+        "targetAreaId":  "g3_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-049",
+                          "badge":  "Travel",
+                          "text":  "Take the Azak Bog side entrance off the Waterways.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-051",
+                          "badge":  "Pick up",
+                          "text":  "Flameskin rituals — Ignagduk\u0027s Harvest (fire resistance and rarity).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-052",
+                          "badge":  "Kill",
+                          "text":  "Kill Ignagduk, the Bog Witch, and use the Gemrot Skull.",
+                          "reward":  "+30 Spirit, Uncut Spirit Gem (Level 10)",
+                          "tip":  "Boss tip: Do Flameskin Rituals first for +25% Fire Res, then watch red sigils and bone traps — Cold damage helps.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  17,
+        "zoneName":  "Ziggurat Encampment",
+        "areaId":  "g3_town",
+        "targetAreaId":  "g3_8",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-054",
+                          "badge":  "Quest",
+                          "text":  "Return Ignagduk\u0027s Ghastly Spear to Servi in town for a charm of your choice.",
+                          "reward":  "Charm (your choice): Thawing (Freeze), Staunching (Bleeding), Antidote (Poison), Dousing (Ignite) or Grounding (Shock)",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-056",
+                          "badge":  "Quest",
+                          "text":  "Go downstairs, talk to Alva, and enter The Drowned City through the bottom exit.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  18,
+        "zoneName":  "The Drowned City",
+        "areaId":  "g3_8",
+        "targetAreaId":  "g3_9",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-057",
+                          "badge":  "Waypoint",
+                          "text":  "Find the Apex of Filth entrance, take its waypoint, then return.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-058",
+                          "badge":  "Waypoint",
+                          "text":  "Find The Molten Vault entrance, take its waypoint, then return.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-059",
+                          "badge":  "Pick up",
+                          "text":  "Drowned Quarters — hidden rooms and doors with rares, gold, and chests (rune drops).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  19,
+        "zoneName":  "The Molten Vault",
+        "areaId":  "g3_9",
+        "targetAreaId":  "g3_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-060",
+                          "badge":  "Kill",
+                          "text":  "(First character) Kill Mektul, the Forgemaster, return the Hammer of Kamasa to Oswald in town to unlock the Forgemaster\u0027s Bench (the Reforging Bench before 1.0) — skip on alts.",
+                          "reward":  "Forgemaster\u0027s Bench, Uncut Skill Gem (Level 10), Artificer\u0027s Orb",
+                          "tip":  "Boss tip: Mektul has a ~4-minute molten-flood timer — overlevel if you can and bring Fire Resistance. Optional Frost Cores on Stone Altars clear Molten Flow blockages for gold chests.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  20,
+        "zoneName":  "Ziggurat Encampment",
+        "areaId":  "g3_town",
+        "targetAreaId":  "g3_11",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-061",
+                          "badge":  "Quest",
+                          "text":  "Talk to Oswald (if you finished Mektul), then town portal to the Apex of Filth.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  21,
+        "zoneName":  "Apex of Filth",
+        "areaId":  "g3_11",
+        "targetAreaId":  "g3_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-062",
+                          "badge":  "Pick up",
+                          "text":  "Find 3 Mushrooms and use the Cauldron (Cauldron Keeper) for quality life/mana flasks.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-063",
+                          "badge":  "Kill",
+                          "text":  "Kill the Queen of Filth and loot the Temple Door Idol.",
+                          "reward":  "Temple Door Idol",
+                          "tip":  "Boss tip: Stay close — backing off triggers her long rolling slam. Watch footing on glyphs and fungus; don\u0027t get pinned in the mud-bath corners.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  22,
+        "zoneName":  "Ziggurat Encampment",
+        "areaId":  "g3_town",
+        "targetAreaId":  "g3_12",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-064",
+                          "badge":  "Quest",
+                          "text":  "Town portal back, go downstairs, talk to Alva, and enter the Temple of Kopec through the door behind her.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  23,
+        "zoneName":  "Temple of Kopec",
+        "areaId":  "g3_12",
+        "targetAreaId":  "g3_14",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-065",
+                          "badge":  "Kill",
+                          "text":  "Climb upstairs and kill Ketzuli, High Priest of the Sun.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Each floor is a triangle — check the far corner first. Cap Fire Res, bring Cold if you can; hug and circle the gamma ray. Indoors sunlight stacks burn — stay in shade between packs.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-066",
+                          "badge":  "Quest",
+                          "text":  "Talk to Alva and wait for the lore beat.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  24,
+        "zoneName":  "Utzaal",
+        "areaId":  "g3_14",
+        "targetAreaId":  "g3_16",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-067",
+                          "badge":  "Travel",
+                          "text":  "Return to Ziggurat Encampment, take the Gateway downstairs, and enter Utzaal.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-068",
+                          "badge":  "Pick up",
+                          "text":  "Farm a Sacrificial Heart from Vaal Goliaths (canister on the shoulder) — also drops in Aggorat.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a3-069",
+                          "badge":  "Kill",
+                          "text":  "Kill Viper Napuatzi, then enter Aggorat.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Highly mobile and evasive — bait her first attack cycle from a consistent position so you can predict the rest. Chaos Resistance matters more than raw life here.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  25,
+        "zoneName":  "Aggorat",
+        "areaId":  "g3_16",
+        "targetAreaId":  "g3_17",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-070",
+                          "badge":  "Quest",
+                          "text":  "Find the Sacrificial Altar (top-right of the map), place the Sacrificial Heart, and stab with the Dagger.",
+                          "reward":  "+2 Skill Points",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-071",
+                          "badge":  "Pick up",
+                          "text":  "League mechanic (Crag Tooth) — a Vaal Orb.",
+                          "reward":  "Vaal Orb",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  26,
+        "zoneName":  "The Black Chambers",
+        "areaId":  "g3_17",
+        "targetAreaId":  "g3_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-072",
+                          "badge":  "Travel",
+                          "text":  "Enter The Black Chambers (top-left of Aggorat).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-073",
+                          "badge":  "Boss",
+                          "text":  "Kill Doryani, Royal Thaumaturge — Act 3\u0027s final boss.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Three phases: caster → Doryani\u0027s Triumph mech below 50% (rage into a fortifying buff — wait it out before re-engaging) → late disco-laser / airborne tricks. Wait ~30 seconds after the kill for loot to drop.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  3,
+        "pageInAct":  27,
+        "zoneName":  "Ziggurat Encampment",
+        "areaId":  "g3_town",
+        "targetAreaId":  "g4_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a3-074",
+                          "badge":  "Quest",
+                          "text":  "Town portal back and talk to Doryani.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-075",
+                          "badge":  "Quest",
+                          "text":  "Finish the closing conversations — Doryani again, then Alva, the Hooded One, and Alva once more.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a3-076",
+                          "badge":  "Travel",
+                          "text":  "Act 3 complete — proceed to Act 4 (Kingsmarch).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  1,
+        "zoneName":  "Kingsmarch",
+        "areaId":  "g4_town",
+        "targetAreaId":  "g4_3_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-001",
+                          "badge":  "Quest",
+                          "text":  "Talk to Doryani to begin Act 4.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-002",
+                          "badge":  "Quest",
+                          "text":  "Continue into town and meet Alva (with Rog) — she explains hiring a ship and selling your artefacts.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-003",
+                          "badge":  "Quest",
+                          "text":  "Talk to Tujen and accept his quest.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-072",
+                          "badge":  "Quest",
+                          "text":  "Take the Boat Charter from Rog.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-005",
+                          "badge":  "Quest",
+                          "text":  "Talk to Makoru on the ship and choose your first island destination.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  2,
+        "zoneName":  "Whakapanu Island",
+        "areaId":  "g4_3_1",
+        "targetAreaId":  "g4_3_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-006",
+                          "badge":  "Travel",
+                          "text":  "Sail to Whakapanu Island (or whichever island Makoru sends you to first — follow your fragment / Matiki hints).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-007",
+                          "badge":  "Pick up",
+                          "text":  "Petrified Pirate on the coast — Torn Map Piece (need 4 total for Plunder\u0027s Point).",
+                          "reward":  "Torn Map Piece",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-008",
+                          "badge":  "Pick up",
+                          "text":  "Shark Pit — kill the Great White One for a Shark Fin (Tribal Medicine: take it to the Karui boat in Kingsmarch).",
+                          "reward":  "Shark Fin",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-009",
+                          "badge":  "Kill",
+                          "text":  "Crabshell Cavern — kill Clawcrunch for a Tier 4 Support Gem.",
+                          "reward":  "Support Gem (Tier 4)",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  3,
+        "zoneName":  "Singing Caverns",
+        "areaId":  "g4_3_2",
+        "targetAreaId":  "g4_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-010",
+                          "badge":  "Travel",
+                          "text":  "Enter the Singing Caverns.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-011",
+                          "badge":  "Pick up",
+                          "text":  "Beckoning Clam — Humming Pearl. Give it to Rog in Kingsmarch for a rare amulet with all elemental resistances.",
+                          "reward":  "Rare amulet (all elemental resistances)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-012",
+                          "badge":  "Kill",
+                          "text":  "Kill Diamora, Song of Death — loot a Weapon Fragment if this island holds one.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Cavern siren fight — clear adds, then focus Diamora. Check whether this island rolled your Fragment or Matiki cage.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-013",
+                          "badge":  "Quest",
+                          "text":  "Summon the Hooded One to take the weapon piece if this island held one, then town portal to Kingsmarch.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  4,
+        "zoneName":  "Kingsmarch",
+        "areaId":  "g4_town",
+        "targetAreaId":  "HideoutShoreline",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-073",
+                          "badge":  "Quest",
+                          "text":  "Take the Shark Fin to the Karui boat in Kingsmarch for Tribal Medicine — a permanent choice of Kaom\u0027s Lesson or Rakiata\u0027s Lesson.",
+                          "reward":  "Kaom\u0027s Lesson or Rakiata\u0027s Lesson (permanent choice)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-014",
+                          "badge":  "Quest",
+                          "text":  "Talk to Ange and claim the Shoreline Hideout.",
+                          "reward":  "Hideout",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  5,
+        "zoneName":  "Shoreline Hideout",
+        "areaId":  "HideoutShoreline",
+        "targetAreaId":  "g4_7",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-015",
+                          "badge":  "Quest",
+                          "text":  "Clear the hideout and talk to Ange again — unlocks hideout use and trading.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  6,
+        "zoneName":  "Shrike Island",
+        "areaId":  "g4_7",
+        "targetAreaId":  "g4_5_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-016",
+                          "badge":  "Travel",
+                          "text":  "Sail to Shrike Island (or your next marked island).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-017",
+                          "badge":  "Pick up",
+                          "text":  "Corpse Nest (Impaled Karui) — Torn Map Piece.",
+                          "reward":  "Torn Map Piece",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-018",
+                          "badge":  "Kill",
+                          "text":  "Kill Scourge of the Skies — loot a Weapon Fragment if rolled here.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Aerial bird boss — watch divebombs and keep moving; grab Fragment/Matiki if this island holds them.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-019",
+                          "badge":  "Quest",
+                          "text":  "Summon the Hooded One for the weapon piece if this island held one, town portal, and speak to Makoru to sail on.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  7,
+        "zoneName":  "Abandoned Prison",
+        "areaId":  "g4_5_1",
+        "targetAreaId":  "g4_5_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-020",
+                          "badge":  "Travel",
+                          "text":  "Sail to the Abandoned Prison.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-021",
+                          "badge":  "Pick up",
+                          "text":  "Kill mobs until the Chapel Key drops.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-022",
+                          "badge":  "Pick up",
+                          "text":  "Armoury side area — kill the elite for a Jewel and Blackstone; check Forgotten Cells for loot.",
+                          "reward":  "Jewel",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-023",
+                          "badge":  "Kill",
+                          "text":  "Open the Chapel, kill Forael, and use the Goddess of Justice statue.",
+                          "reward":  "Flask recovery buff (your choice, changeable later): 30% increased Life Recovery from Flasks or 30% increased Mana Recovery from Flasks",
+                          "tip":  "Boss tip: Chapel fight after the key, then push into Solitary Confinement.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  8,
+        "zoneName":  "Solitary Confinement",
+        "areaId":  "g4_5_2",
+        "targetAreaId":  "g4_1_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-024",
+                          "badge":  "Travel",
+                          "text":  "Enter Solitary Confinement.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-025",
+                          "badge":  "Kill",
+                          "text":  "Kill The Prisoner — loot a Weapon Fragment if rolled here.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Tight cell arena — respect telegraphed swings and don\u0027t get cornered. Ballista at ~50% and ~20% to stop his regen.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-026",
+                          "badge":  "Quest",
+                          "text":  "Summon the Hooded One for the weapon piece if this island held one, town portal, and speak to Makoru to sail on.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  9,
+        "zoneName":  "Isle of Kin",
+        "areaId":  "g4_1_1",
+        "targetAreaId":  "g4_1_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-027",
+                          "badge":  "Travel",
+                          "text":  "Arrive on the Isle of Kin — free Matiki here if this island rolled her cage.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-028",
+                          "badge":  "Pick up",
+                          "text":  "Flayed Sailor near shore — Torn Map Piece.",
+                          "reward":  "Torn Map Piece",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-029",
+                          "badge":  "Pick up",
+                          "text":  "Doomed Mine — Fossilised Formation for a Lesser Jeweller\u0027s Orb.",
+                          "reward":  "Lesser Jeweller\u0027s Orb",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-030",
+                          "badge":  "Pick up",
+                          "text":  "Beast Pen — Skill Gem and Support Gem chests.",
+                          "reward":  "Skill Gem, Support Gem",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-031",
+                          "badge":  "Kill",
+                          "text":  "Kill Mimok the Enslaved (Beast Pen boss) for a guaranteed Tier 4 Support Gem.",
+                          "reward":  "Support Gem (Tier 4)",
+                          "tip":  "Boss tip: Beast Pen optional elite — guaranteed high-tier support; worth the side fight.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-032",
+                          "badge":  "Kill",
+                          "text":  "Primal Arena — Blind Beast for a Greater Blank Rune.",
+                          "reward":  "Greater Blank Rune",
+                          "tip":  "Boss tip: Edge-manage sulphite fissures from the raging slam combo; below half life he hastes.",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  10,
+        "zoneName":  "Volcanic Warrens",
+        "areaId":  "g4_1_2",
+        "targetAreaId":  "g4_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-033",
+                          "badge":  "Travel",
+                          "text":  "Enter the Volcanic Warrens.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-034",
+                          "badge":  "Kill",
+                          "text":  "Volcanic Nest — Magma Twins; kill order matters.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Two golems — hard-focus one based on the ring you want; do not split DPS.",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-035",
+                          "badge":  "Kill",
+                          "text":  "Kill Krutog, Lord of Kin at the Tyrant Throne.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Kin lord at the throne — kite vomit puddles to the arena edge, fight from behind, Break Armor if physical. Fire Resistance helps in the warrens.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  11,
+        "zoneName":  "Kingsmarch",
+        "areaId":  "g4_town",
+        "targetAreaId":  "g4_4_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-036",
+                          "badge":  "Quest",
+                          "text":  "Once Matiki is free, talk to him on the boat — that unlocks the Eye of Hinekora (between the Isle of Kin and Kedge Bay on the sea map). Sail there when ready.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  12,
+        "zoneName":  "Eye of Hinekora",
+        "areaId":  "g4_4_1",
+        "targetAreaId":  "g4_4_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-037",
+                          "badge":  "Quest",
+                          "text":  "Talk to Matiki at the well (not in town) and click the well.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-038",
+                          "badge":  "Pick up",
+                          "text":  "Hidden chest behind the waterfall — Spirit Gem (Level 12).",
+                          "reward":  "Spirit Gem (Level 12)",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-039",
+                          "badge":  "Quest",
+                          "text":  "Complete the three Tests of Mettle — Kaom\u0027s, Maata\u0027s and Rakiata\u0027s.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-040",
+                          "badge":  "Quest",
+                          "text":  "At the Silent Hall altar, Pay Respects, then talk to Navali.",
+                          "reward":  "5% increased Maximum Mana",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  13,
+        "zoneName":  "Halls of the Dead",
+        "areaId":  "g4_4_2",
+        "targetAreaId":  "g4_4_3",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-041",
+                          "badge":  "Travel",
+                          "text":  "Enter the Halls of the Dead.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-042",
+                          "badge":  "Quest",
+                          "text":  "Complete Tawhoa\u0027s, Tasalio\u0027s and Ngamahu\u0027s Tests. Each drops a Blank Tattoo — turn it in at the Hinekora Totem in the same room for a permanent choice (can\u0027t be changed): +5 Dexterity or +5% Lightning Resistance (Tawhoa), +5 Intelligence or +5% Cold Resistance (Tasalio), +5 Strength or +5% Fire Resistance (Ngamahu).",
+                          "reward":  "Tawhoa: +5 Dex or +5% Lightning Res, Tasalio: +5 Int or +5% Cold Res, Ngamahu: +5 Str or +5% Fire Res",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-043",
+                          "badge":  "Kill",
+                          "text":  "Fight Yama the White.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Chaos DoT + clone phases — leave caustic ground; clear pillar clones ~75%, then run to the circled Premonition clone ~65%.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  14,
+        "zoneName":  "Trial of the Ancestors",
+        "areaId":  "g4_4_3",
+        "targetAreaId":  "g4_2_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-044",
+                          "badge":  "Travel",
+                          "text":  "Enter the Trial of the Ancestors.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-045",
+                          "badge":  "Quest",
+                          "text":  "Talk to Navali and Hinekora.",
+                          "reward":  "+2 Skill Points",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  15,
+        "zoneName":  "Kedge Bay",
+        "areaId":  "g4_2_1",
+        "targetAreaId":  "g4_2_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-046",
+                          "badge":  "Travel",
+                          "text":  "Town portal, then sail to Kedge Bay.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-047",
+                          "badge":  "Pick up",
+                          "text":  "Dead Man\u0027s Chest / Smuggler\u0027s Stash — Torn Map Piece (finish your set of four).",
+                          "reward":  "Torn Map Piece",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-048",
+                          "badge":  "Pick up",
+                          "text":  "Abandoned Ship and Tidal Cay with Tombgrowl — loot routes.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-049",
+                          "badge":  "Kill",
+                          "text":  "Doran, the Deft — mobile Rogue Exile near the entrance.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Cold Monk Rogue Exile — player AI with flasks and dodge; optional gear drop near the entrance.",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  16,
+        "zoneName":  "Journey\u0027s End",
+        "areaId":  "g4_2_2",
+        "targetAreaId":  "g4_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-050",
+                          "badge":  "Travel",
+                          "text":  "Enter Journey\u0027s End.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-051",
+                          "badge":  "Quest",
+                          "text":  "Talk to Tujen.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-052",
+                          "badge":  "Kill",
+                          "text":  "Kill Captain Hartlin and loot the Verisium.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Ship captain fight — loot Verisium for Freya / Dannig next.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-053",
+                          "badge":  "Quest",
+                          "text":  "Talk to Freya Hartlin.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  17,
+        "zoneName":  "Kingsmarch",
+        "areaId":  "g4_town",
+        "targetAreaId":  "g4_2_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-054",
+                          "badge":  "Quest",
+                          "text":  "Town portal to Dannig for Verisium Spikes, then return to Freya at Journey\u0027s End.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  18,
+        "zoneName":  "Journey\u0027s End",
+        "areaId":  "g4_2_2",
+        "targetAreaId":  "g4_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-055",
+                          "badge":  "Kill",
+                          "text":  "At the Totem, kill Omniphobia.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Totem fight after the Verisium hand-ins — this is where the skill-point reward lives now.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  19,
+        "zoneName":  "Kingsmarch",
+        "areaId":  "g4_town",
+        "targetAreaId":  "g4_13",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-056",
+                          "badge":  "Quest",
+                          "text":  "Talk to Tujen in town for the reward.",
+                          "reward":  "+2 Skill Points",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  20,
+        "zoneName":  "Plunder\u0027s Point",
+        "areaId":  "g4_13",
+        "targetAreaId":  "g4_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-057",
+                          "badge":  "Quest",
+                          "text":  "Turn in all four Torn Map Pieces to Makoru, sail to Plunder\u0027s Point, run Dannig\u0027s Expedition to the Deserted Post, and summon Farrow.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  21,
+        "zoneName":  "Kingsmarch",
+        "areaId":  "g4_town",
+        "targetAreaId":  "g4_8a",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-074",
+                          "badge":  "Quest",
+                          "text":  "With all three weapon pieces, return to Kingsmarch and speak to the Hooded One (twice).",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-075",
+                          "badge":  "Quest",
+                          "text":  "Speak to Makoru to learn where the final piece is, then set sail.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  22,
+        "zoneName":  "Arastas",
+        "areaId":  "g4_8a",
+        "targetAreaId":  "g4_10",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-058",
+                          "badge":  "Travel",
+                          "text":  "Sail to Arastas.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-076",
+                          "badge":  "Quest",
+                          "text":  "Ask someone in Arastas about the Weapon.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-059",
+                          "badge":  "Quest",
+                          "text":  "Follow the Preacher (Missionari Lorandis), investigate the commotion outside the church, and destroy the forcefield.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-077",
+                          "badge":  "Kill",
+                          "text":  "Survive the ambush, then search for a way to reforge the Weapon.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-060",
+                          "badge":  "Pick up",
+                          "text":  "Evening Bell → 3 Exalted Orbs; Morning Bell → 3 Regal Orbs.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-061",
+                          "badge":  "Kill",
+                          "text":  "Kill Torvian, then enter The Excavation.",
+                          "reward":  "",
+                          "tip":  "Boss tip: After his double-axe slam, stand at a priest tower base so the rock toss strips their buff — all three buffs up and he barely takes damage.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  23,
+        "zoneName":  "The Excavation",
+        "areaId":  "g4_10",
+        "targetAreaId":  "g4_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-062",
+                          "badge":  "Kill",
+                          "text":  "Confront Kanu and the First Herald, then kill Benedictus at the Precursor Forge.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Forge fight — prefer melee range, stack Lightning Resistance, escape glowing maze gaps before they detonate.",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-063",
+                          "badge":  "Pick up",
+                          "text":  "Excavated Cache at the checkpoint.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-078",
+                          "badge":  "Travel",
+                          "text":  "Enter the Excavated Site.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  24,
+        "zoneName":  "Kingsmarch",
+        "areaId":  "g4_town",
+        "targetAreaId":  "g4_10",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-079",
+                          "badge":  "Quest",
+                          "text":  "Return to Kingsmarch and speak to Rhodri.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  25,
+        "zoneName":  "The Excavation",
+        "areaId":  "g4_10",
+        "targetAreaId":  "g4_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-080",
+                          "badge":  "Quest",
+                          "text":  "Go back to the Excavation, watch the Hooded One reforge the Weapon, then speak to the Hooded One.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  26,
+        "zoneName":  "Kingsmarch",
+        "areaId":  "g4_town",
+        "targetAreaId":  "g4_11_1a",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-081",
+                          "badge":  "Quest",
+                          "text":  "Return to Kingsmarch and speak to Rhodri again.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  27,
+        "zoneName":  "Ngakanu",
+        "areaId":  "g4_11_1a",
+        "targetAreaId":  "g4_11_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-064",
+                          "badge":  "Travel",
+                          "text":  "Sail with Rhodri to Ngakanu to pursue Tavakai.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-065",
+                          "badge":  "Pick up",
+                          "text":  "Abyss → Abyssal Depths, and the Mad Butcher in the large hut — loot routes.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  28,
+        "zoneName":  "Heart of the Tribe",
+        "areaId":  "g4_11_2",
+        "targetAreaId":  "g4_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-067",
+                          "badge":  "Travel",
+                          "text":  "Enter the Heart of the Tribe.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-068",
+                          "badge":  "Pick up",
+                          "text":  "Meeting House chests.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a4-069",
+                          "badge":  "Boss",
+                          "text":  "Kill Tavakai — Act 4\u0027s final boss — then watch the Hooded One cure Tavakai and Makoru.",
+                          "reward":  "",
+                          "tip":  "Boss tip: Three full-heal phases (Chieftain → Fallen → Consumed). Stay behind him early; keep moving through god-call AoE and leave the forest overgrowth. Talk to him after the kill.",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  4,
+        "pageInAct":  29,
+        "zoneName":  "Kingsmarch",
+        "areaId":  "g4_town",
+        "targetAreaId":  "g5_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a4-070",
+                          "badge":  "Quest",
+                          "text":  "Return to Kingsmarch and talk to the Hooded One.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a4-071",
+                          "badge":  "Travel",
+                          "text":  "Act 4 complete. In 1.0 the Interludes are gone and Acts 5 and 6 carry on from Kingsmarch.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  1,
+        "zoneName":  "Oriath Harbour",
+        "areaId":  "g5_1",
+        "targetAreaId":  "g5_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-001",
+                          "badge":  "Quest",
+                          "text":  "In Kingsmarch, talk to Makoru to set sail for Oriath. In Oriath Harbour, head inland and talk to the Hooded One.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a5-002",
+                          "badge":  "Quest",
+                          "text":  "Reach the city walls and free the stranded man, then talk to Cedrus.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a5-003",
+                          "badge":  "Kill",
+                          "text":  "Fight your way to Cedrus\u0027 hideaway and kill Odyg, the Watch Sergeant.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  2,
+        "zoneName":  "The Hideaway",
+        "areaId":  "g5_town",
+        "targetAreaId":  "g5_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-004",
+                          "badge":  "Travel",
+                          "text":  "Enter The Hideaway, the Act 5 town. Follow Cedrus, then talk to Cedrus and the Hooded One.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  3,
+        "zoneName":  "Slums of Theopolis",
+        "areaId":  "g5_2",
+        "targetAreaId":  "g5_3_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-005",
+                          "badge":  "Travel",
+                          "text":  "Go through the Slums to the Cisterns entrance. This zone has no waypoint. Ursea, Matron of the Slumborn is the zone boss.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  4,
+        "zoneName":  "The Cisterns",
+        "areaId":  "g5_3_1",
+        "targetAreaId":  "g5_5",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-006",
+                          "badge":  "Quest",
+                          "text":  "Talk to Elwynian to start Restoring the Supply, then destroy the Roach Nests blocking the water.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      },
+                      {
+                          "id":  "step-poe2-a5-007",
+                          "badge":  "Kill",
+                          "text":  "Kill the Vermin Lord, then find the way up to the Plaza of Patrons.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a5-008",
+                          "badge":  "Quest",
+                          "text":  "Go back to Elwynian for the Mysterious Vial and drink it.",
+                          "reward":  "5% increased Maximum Life",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  5,
+        "zoneName":  "Plaza of Patrons",
+        "areaId":  "g5_5",
+        "targetAreaId":  "g5_6",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-009",
+                          "badge":  "Travel",
+                          "text":  "Find the entrance to the Eternal Pantheon. The Profane Colossus is an optional side boss at the Reverent Fountain, marked on the world map once you are in the zone. You don\u0027t need it to move on.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  6,
+        "zoneName":  "The Grand Arena",
+        "areaId":  "g5_6",
+        "targetAreaId":  "g5_7",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-010",
+                          "badge":  "Quest",
+                          "text":  "Summon Cedrus for Dear Veronica, then enter The Grand Arena and kill Thrax, Cyclops of Trarthus. Pick up Veronica and bring her to Elwynian for a Book of Specialisation.",
+                          "reward":  "+2 Weapon Set Passive Skill Points",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  7,
+        "zoneName":  "Eternal Pantheon",
+        "areaId":  "g5_7",
+        "targetAreaId":  "g5_8_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-011",
+                          "badge":  "Quest",
+                          "text":  "Find the Temple of Innocence. Summon Cedrus and the Hooded One, follow them in and talk to Innocence. Phanos, Last Disciple of Auria is this zone\u0027s boss.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  8,
+        "zoneName":  "The Hallowed Tombs",
+        "areaId":  "g5_8_1",
+        "targetAreaId":  "g5_8_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-012",
+                          "badge":  "Travel",
+                          "text":  "Go through the Tombs to the Gardens of Cecilia. Caelus, Blighted Knight is this zone\u0027s boss.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  9,
+        "zoneName":  "Blighted Crypt",
+        "areaId":  "g5_8_2",
+        "targetAreaId":  "g5_9",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-013",
+                          "badge":  "Quest",
+                          "text":  "Worth doing: take the side path into the Blighted Crypt for The Blighted. Summon Elwynian, find the source of the Blight, then kill the swarm and the Blighted Revulsion. Consume the Gemcrust Skull, and Elwynian also offers an Uncut Skill Gem.",
+                          "reward":  "+40 Spirit, Uncut Skill Gem",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  10,
+        "zoneName":  "Gardens of Cecilia",
+        "areaId":  "g5_9",
+        "targetAreaId":  "g5_10",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-014",
+                          "badge":  "Travel",
+                          "text":  "Go through the Gardens to the Fallen Estates.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  11,
+        "zoneName":  "Fallen Estates",
+        "areaId":  "g5_10",
+        "targetAreaId":  "g5_11",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-015",
+                          "badge":  "Quest",
+                          "text":  "Reach the gate and summon Cedrus and Elwynian.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a5-016",
+                          "badge":  "Quest",
+                          "text":  "Pinned Down: rescue Tibbs and Tullina for a pair of boots.",
+                          "reward":  "Boots",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  12,
+        "zoneName":  "Estate of the High Templar",
+        "areaId":  "g5_11",
+        "targetAreaId":  "g5_12",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-017",
+                          "badge":  "Quest",
+                          "text":  "Talk to Elwynian, then search the estate for the busts. Meet her in the dining room and put the busts on the plinths.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a5-018",
+                          "badge":  "Kill",
+                          "text":  "Kill Siro, the Tortured Beast.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  13,
+        "zoneName":  "The Undercroft",
+        "areaId":  "g5_12",
+        "targetAreaId":  "g5_4",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-019",
+                          "badge":  "Travel",
+                          "text":  "Look for the way out to the Cradle of the Nine.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a5-020",
+                          "badge":  "Quest",
+                          "text":  "The Rat Eater: find the deranged man, then talk to Rafe.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  14,
+        "zoneName":  "Den of Pleasure",
+        "areaId":  "g5_4",
+        "targetAreaId":  "g5_13",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-021",
+                          "badge":  "Kill",
+                          "text":  "The Den of Pleasure (level 59) opens off the Undercroft and the Fallen Estates. Kill Armando, the Showman and use the Book of Specialisation he drops.",
+                          "reward":  "+2 Weapon Set Passive Skill Points",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  15,
+        "zoneName":  "Cradle of the Nine",
+        "areaId":  "g5_13",
+        "targetAreaId":  "g5_14",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-022",
+                          "badge":  "Quest",
+                          "text":  "Summon Cedrus and watch the choosing ceremony. Reach the sarcophagus and talk to Essie.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a5-023",
+                          "badge":  "Kill",
+                          "text":  "Kill Paulius, Protector of the Nine, then investigate the ancient sarcophagus. Talk to Innocence, watch the transference, then talk to the Hooded One and Innocence again.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a5-024",
+                          "badge":  "Pick up",
+                          "text":  "Read the Twilight Doctrine scroll in the library for bonus experience.",
+                          "reward":  "Experience",
+                          "tip":  "",
+                          "optional":  true
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  16,
+        "zoneName":  "The Procession Hall",
+        "areaId":  "g5_14",
+        "targetAreaId":  "g5_15",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-025",
+                          "badge":  "Kill",
+                          "text":  "Kill Nero, Pontifex of Utopia.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  17,
+        "zoneName":  "Noble Terraces",
+        "areaId":  "g5_15",
+        "targetAreaId":  "g5_16",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-026",
+                          "badge":  "Kill",
+                          "text":  "Find the Sea Gate and hear Lumerius\u0027 speech. Kill Magnus, Gavel of the Saviour, then open the Sea Gate.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  18,
+        "zoneName":  "Square of the Saviour",
+        "areaId":  "g5_16",
+        "targetAreaId":  "g6_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-027",
+                          "badge":  "Kill",
+                          "text":  "Reach the Beast and kill Lumerius, the Saviour.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  5,
+        "pageInAct":  19,
+        "zoneName":  "All That Remains",
+        "areaId":  "g6_town",
+        "targetAreaId":  "g6_town",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a5-028",
+                          "badge":  "Travel",
+                          "text":  "Head on to All That Remains to start Act 6.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  6,
+        "pageInAct":  1,
+        "zoneName":  "All That Remains",
+        "areaId":  "g6_town",
+        "targetAreaId":  "g6_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a6-001",
+                          "badge":  "Travel",
+                          "text":  "Talk to the Hooded One in All That Remains, the Act 6 town.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  6,
+        "pageInAct":  2,
+        "zoneName":  "Corrupted Expanse",
+        "areaId":  "g6_1",
+        "targetAreaId":  "g6_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a6-002",
+                          "badge":  "Travel",
+                          "text":  "Enter the Corrupted Expanse and explore it. Oriana\u0027s Dream only opens once you have freed Asala, Doryani and Tavakai from their dreams, in any order.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  6,
+        "pageInAct":  3,
+        "zoneName":  "Asala\u0027s Dream",
+        "areaId":  "g6_2",
+        "targetAreaId":  "g6_3",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a6-003",
+                          "badge":  "Quest",
+                          "text":  "Enter Asala\u0027s Dream, talk to the Hooded One and find a way to free Asala.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a6-004",
+                          "badge":  "Kill",
+                          "text":  "Kill Asala, the Divine Sekhema, then open the cocoon and talk to Asala.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  6,
+        "pageInAct":  4,
+        "zoneName":  "Doryani\u0027s Dream",
+        "areaId":  "g6_3",
+        "targetAreaId":  "g6_4",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a6-005",
+                          "badge":  "Quest",
+                          "text":  "Enter Doryani\u0027s Dream, talk to the Hooded One and find a way to free Doryani.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a6-006",
+                          "badge":  "Kill",
+                          "text":  "Kill Doryani, the Prodigium, then open the cocoon and talk to Doryani.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  6,
+        "pageInAct":  5,
+        "zoneName":  "Tavakai\u0027s Dream",
+        "areaId":  "g6_4",
+        "targetAreaId":  "g6_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a6-007",
+                          "badge":  "Quest",
+                          "text":  "Enter Tavakai\u0027s Dream, talk to the Hooded One and find a way to free Tavakai.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a6-008",
+                          "badge":  "Kill",
+                          "text":  "Kill Tavakai, the Ngakuramakoi, then open the cocoon and talk to Tavakai.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  6,
+        "pageInAct":  6,
+        "zoneName":  "Corrupted Expanse",
+        "areaId":  "g6_1",
+        "targetAreaId":  "g6_5",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a6-009",
+                          "badge":  "Travel",
+                          "text":  "Go back through the Corrupted Expanse to the Hooded One, then enter Oriana\u0027s Dream.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  6,
+        "pageInAct":  7,
+        "zoneName":  "Oriana\u0027s Dream",
+        "areaId":  "g6_5",
+        "targetAreaId":  "g6_6_1",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a6-010",
+                          "badge":  "Quest",
+                          "text":  "Find Oriana, talk to her and hear her out.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a6-011",
+                          "badge":  "Kill",
+                          "text":  "Kill Oriana, the Fractured, and use the Book of Specialisation she drops.",
+                          "reward":  "+2 Weapon Set Passive Skill Points",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  6,
+        "pageInAct":  8,
+        "zoneName":  "Domain of the Beast",
+        "areaId":  "g6_6_1",
+        "targetAreaId":  "g6_6_2",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a6-012",
+                          "badge":  "Travel",
+                          "text":  "Enter the Domain of the Beast and find the way to the Nexus of Nightmare.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    },
+    {
+        "act":  6,
+        "pageInAct":  9,
+        "zoneName":  "Nexus of Nightmare",
+        "areaId":  "g6_6_2",
+        "targetAreaId":  "",
+        "steps":  [
+                      {
+                          "id":  "step-poe2-a6-013",
+                          "badge":  "Kill",
+                          "text":  "Kill the Beast, then pick up and use the Book of Specialisation.",
+                          "reward":  "+2 Weapon Set Passive Skill Points",
+                          "tip":  "",
+                          "optional":  false
+                      },
+                      {
+                          "id":  "step-poe2-a6-014",
+                          "badge":  "Quest",
+                          "text":  "Watch the Hooded One, then talk to Doryani and travel to the Ziggurat Refuge. That ends the campaign, and the endgame starts there.",
+                          "reward":  "",
+                          "tip":  "",
+                          "optional":  false
+                      }
+                  ]
+    }
+]
