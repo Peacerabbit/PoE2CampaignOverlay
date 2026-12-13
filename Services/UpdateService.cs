@@ -131,12 +131,34 @@ public static class UpdateService
         if (string.IsNullOrEmpty(currentExe))
             return false;
 
-        // Swap the running exe cleanly after process exits and relaunch the updated overlay
+        int pid = Environment.ProcessId;
+        // Wait for current PID to exit and retry copy until file lock is released, then relaunch
         string batchPath = Path.Combine(Path.GetTempPath(), "poe2_overlay_update.cmd");
         string script = $"""
             @echo off
-            ping 127.0.0.1 -n 2 > nul
-            copy /Y "{tempExe}" "{currentExe}" > nul
+            setlocal
+            set RETRIES=0
+            :waitloop
+            tasklist /FI "PID eq {pid}" 2>nul | find /I "{pid}" >nul
+            if not errorlevel 1 (
+                set /a RETRIES+=1
+                if %RETRIES% LSS 30 (
+                    ping 127.0.0.1 -n 2 > nul
+                    goto waitloop
+                )
+                taskkill /F /PID {pid} > nul 2>&1
+                ping 127.0.0.1 -n 2 > nul
+            )
+            set COPYTRIES=0
+            :copyloop
+            copy /Y "{tempExe}" "{currentExe}" > nul 2>&1
+            if errorlevel 1 (
+                set /a COPYTRIES+=1
+                if %COPYTRIES% LSS 20 (
+                    ping 127.0.0.1 -n 2 > nul
+                    goto copyloop
+                )
+            )
             del /F /Q "{tempExe}" > nul 2>&1
             start "" "{currentExe}"
             del /F /Q "%~f0" > nul 2>&1

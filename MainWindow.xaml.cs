@@ -726,6 +726,7 @@ public partial class MainWindow : Window
             {
                 UpdateBannerText.Text = "Frissítés telepítése és újraindítás...";
                 Close();
+                System.Windows.Application.Current.Shutdown();
             }
             else
             {

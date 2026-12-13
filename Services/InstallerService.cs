@@ -24,6 +24,10 @@ public static class InstallerService
     public static void EnsureAssetsExtracted(string targetBaseDir)
     {
         var asm = Assembly.GetExecutingAssembly();
+        string currentVer = UpdateService.GetCurrentVersion().ToString();
+        string verFile = Path.Combine(targetBaseDir, "Assets", ".version");
+        bool versionChanged = !File.Exists(verFile) || !string.Equals(File.ReadAllText(verFile).Trim(), currentVer, StringComparison.Ordinal);
+
         (string resName, string relPath)[] files =
         {
             ("PoE2CampaignOverlay.Assets.data.guide_poe2source.json", Path.Combine("Assets", "data", "guide_poe2source.json")),
@@ -38,7 +42,7 @@ public static class InstallerService
         foreach (var (resName, relPath) in files)
         {
             string fullPath = Path.Combine(targetBaseDir, relPath);
-            if (File.Exists(fullPath)) continue;
+            if (!versionChanged && File.Exists(fullPath)) continue;
 
             string? dir = Path.GetDirectoryName(fullPath);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
@@ -49,10 +53,10 @@ public static class InstallerService
             stream.CopyTo(fs);
         }
 
-        // Unpack zone_maps.zip once into Assets/zone_maps/
+        // Unpack zone_maps.zip into Assets/zone_maps/ on first run or version upgrade
         string zipPath = Path.Combine(targetBaseDir, "Assets", "data", "zone_maps.zip");
         string mapsDir = Path.Combine(targetBaseDir, "Assets", "zone_maps");
-        if (File.Exists(zipPath) && !File.Exists(Path.Combine(mapsDir, "explanation.jpg")))
+        if (File.Exists(zipPath) && (versionChanged || !File.Exists(Path.Combine(mapsDir, "explanation.jpg"))))
         {
             try
             {
@@ -61,6 +65,13 @@ public static class InstallerService
             }
             catch { }
         }
+
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(targetBaseDir, "Assets"));
+            File.WriteAllText(verFile, currentVer);
+        }
+        catch { }
     }
 
     public static string Install(string installDir, bool createDesktopShortcut, bool createStartMenuShortcut)
@@ -96,7 +107,7 @@ public static class InstallerService
         // Register Windows Uninstall entry (per-user HKCU, no admin required)
         using var key = Registry.CurrentUser.CreateSubKey(UninstallRegPath);
         key.SetValue("DisplayName", AppName);
-        key.SetValue("DisplayVersion", "1.2.0");
+        key.SetValue("DisplayVersion", "1.2.1");
         key.SetValue("Publisher", "PoE2 Campaign Overlay");
         key.SetValue("InstallLocation", installDir);
         key.SetValue("DisplayIcon", iconPath);
