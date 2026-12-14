@@ -717,6 +717,7 @@ public partial class MainWindow : Window
     }
     private void SettingsButton_Click(object sender, RoutedEventArgs e) => OpenSettings();
     private void HideButton_Click(object sender, RoutedEventArgs e) => ToggleOverlayVisibility();
+    private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
 
     private void TimerText_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {

@@ -64,6 +64,9 @@ public class ZoneMapRenderer
     private readonly HashSet<string> _excludedVariants = new(StringComparer.OrdinalIgnoreCase);
     private bool _showLegend;
     private bool _showZoneClue;
+    private int _rotationAngle;
+    private bool _flipH;
+    private bool _flipV;
     private MapZoomWindow? _zoomWindow;
 
     private static readonly Brush GridLineBrush = Freeze(Color.FromArgb(0x28, 0x8F, 0x73, 0x47));
@@ -184,6 +187,9 @@ public class ZoneMapRenderer
             _excludedVariants.Clear();
             _showLegend = false;
             _showZoneClue = false;
+            _rotationAngle = 0;
+            _flipH = false;
+            _flipV = false;
             _matcher.ResetZoneVotes(areaKey);
         }
 
@@ -274,7 +280,28 @@ public class ZoneMapRenderer
         {
             string hintText = _layouts.TryGetValue(areaKey, out var h) ? h.Hint : string.Empty;
             if (_zoomWindow != null) { try { _zoomWindow.Close(); } catch { } }
-            _zoomWindow = new MapZoomWindow(zoneTitle, allFiles, _mapsDir, hintText, _selectedVariantPrefix, LoadStyledTacticalBitmap);
+            _zoomWindow = new MapZoomWindow(
+                zoneTitle,
+                allFiles,
+                _mapsDir,
+                hintText,
+                _selectedVariantPrefix,
+                LoadStyledTacticalBitmap,
+                _excludedVariants,
+                _rotationAngle,
+                _flipH,
+                _flipV,
+                (sel, excl, rot, fh, fv) =>
+                {
+                    _selectedVariantPrefix = sel;
+                    _manualSelection = !string.IsNullOrEmpty(sel) || excl.Count > 0;
+                    _excludedVariants.Clear();
+                    foreach (var ex in excl) _excludedVariants.Add(ex);
+                    _rotationAngle = rot;
+                    _flipH = fh;
+                    _flipV = fv;
+                    onRefreshRequested();
+                });
             _zoomWindow.Closed += (_, _) => _zoomWindow = null;
             _zoomWindow.Show();
         });
@@ -319,13 +346,16 @@ public class ZoneMapRenderer
             header.Children.Add(clueBtn);
         }
 
-        if (!string.IsNullOrEmpty(_selectedVariantPrefix) || _excludedVariants.Count > 0)
+        if (!string.IsNullOrEmpty(_selectedVariantPrefix) || _excludedVariants.Count > 0 || _rotationAngle != 0 || _flipH || _flipV)
         {
             var resetBtn = MakeSmallBtn("↺", () =>
             {
                 _selectedVariantPrefix = null;
                 _manualSelection = false;
                 _excludedVariants.Clear();
+                _rotationAngle = 0;
+                _flipH = false;
+                _flipV = false;
                 _matcher.ForceResetVotes();
                 onRefreshRequested();
             });
@@ -390,8 +420,16 @@ public class ZoneMapRenderer
                 {
                     Source = bmp,
                     Stretch = Stretch.Uniform,
-                    Margin = new Thickness(3)
+                    Margin = new Thickness(3),
+                    RenderTransformOrigin = new System.Windows.Point(0.5, 0.5)
                 };
+                if (_rotationAngle != 0 || _flipH || _flipV)
+                {
+                    var tg = new TransformGroup();
+                    tg.Children.Add(new ScaleTransform(_flipH ? -1 : 1, _flipV ? -1 : 1));
+                    tg.Children.Add(new RotateTransform(_rotationAngle));
+                    img.RenderTransform = tg;
+                }
                 RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
                 Grid.SetRow(img, 0);
                 tileGrid.Children.Add(img);

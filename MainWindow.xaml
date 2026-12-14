@@ -165,6 +165,13 @@
                                         Content="—"
                                         ToolTip="Elrejtés tálcára (F2)"
                                         Click="HideButton_Click"/>
+                                <Button x:Name="CloseIconBtn"
+                                        Style="{StaticResource PoeIconButtonStyle}"
+                                        Content="×"
+                                        FontSize="14"
+                                        Foreground="#FF9E9E"
+                                        ToolTip="Kilépés az alkalmazásból"
+                                        Click="CloseButton_Click"/>
                             </StackPanel>
                         </Grid>
 

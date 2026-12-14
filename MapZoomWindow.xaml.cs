@@ -19,15 +19,27 @@ public partial class MapZoomWindow : Window
     private readonly string _mapsDir;
     private readonly string _hint;
     private readonly Func<string, BitmapImage?>? _styledLoader;
+    private readonly Action<string?, HashSet<string>, int, bool, bool>? _onStateChanged;
 
-    private readonly HashSet<string> _excludedVariants = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _excludedVariants;
     private string? _selectedVariant;
     private bool _showLegend;
     private int _rotationAngle;
     private bool _flipH;
     private bool _flipV;
 
-    public MapZoomWindow(string zoneTitle, List<string> allFiles, string mapsDir, string hint, string? initialSelectedVariant = null, Func<string, BitmapImage?>? styledLoader = null)
+    public MapZoomWindow(
+        string zoneTitle,
+        List<string> allFiles,
+        string mapsDir,
+        string hint,
+        string? initialSelectedVariant = null,
+        Func<string, BitmapImage?>? styledLoader = null,
+        HashSet<string>? initialExcluded = null,
+        int initialRotation = 0,
+        bool initialFlipH = false,
+        bool initialFlipV = false,
+        Action<string?, HashSet<string>, int, bool, bool>? onStateChanged = null)
     {
         InitializeComponent();
         _zoneTitle = zoneTitle;
@@ -36,6 +48,13 @@ public partial class MapZoomWindow : Window
         _hint = hint;
         _selectedVariant = initialSelectedVariant;
         _styledLoader = styledLoader;
+        _excludedVariants = initialExcluded != null
+            ? new HashSet<string>(initialExcluded, StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        _rotationAngle = initialRotation;
+        _flipH = initialFlipH;
+        _flipV = initialFlipV;
+        _onStateChanged = onStateChanged;
 
         TitleText.Text = $"🗺 {zoneTitle} – Nagyított térkép";
         HintText.Text = string.IsNullOrWhiteSpace(hint)
@@ -58,7 +77,7 @@ public partial class MapZoomWindow : Window
 
         // Variant quick-pick buttons
         var allBtn = MakePillBtn("Összes", string.IsNullOrEmpty(_selectedVariant) && !_showLegend);
-        allBtn.Click += (_, _) => { _selectedVariant = null; _showLegend = false; _excludedVariants.Clear(); RenderView(); };
+        allBtn.Click += (_, _) => { _selectedVariant = null; _showLegend = false; _excludedVariants.Clear(); NotifyAndRender(); };
         VariantBar.Children.Add(allBtn);
 
         foreach (var f in topVariants)
@@ -72,7 +91,7 @@ public partial class MapZoomWindow : Window
                 _excludedVariants.Remove(v);
                 _selectedVariant = (_selectedVariant == v) ? null : v;
                 _showLegend = false;
-                RenderView();
+                NotifyAndRender();
             };
             VariantBar.Children.Add(btn);
         }
@@ -185,13 +204,13 @@ public partial class MapZoomWindow : Window
             tile.MouseLeftButtonDown += (_, _) =>
             {
                 _selectedVariant = (_selectedVariant == variant) ? null : variant;
-                RenderView();
+                NotifyAndRender();
             };
             tile.MouseRightButtonDown += (_, _) =>
             {
                 _excludedVariants.Add(variant);
                 if (_selectedVariant == variant) _selectedVariant = null;
-                RenderView();
+                NotifyAndRender();
             };
         }
 
@@ -229,14 +248,21 @@ public partial class MapZoomWindow : Window
         if (e.ButtonState == MouseButtonState.Pressed) DragMove();
     }
 
-    private void RotateRight_Click(object sender, RoutedEventArgs e) { _rotationAngle = (_rotationAngle + 90) % 360; RenderView(); }
-    private void FlipH_Click(object sender, RoutedEventArgs e) { _flipH = !_flipH; RenderView(); }
-    private void FlipV_Click(object sender, RoutedEventArgs e) { _flipV = !_flipV; RenderView(); }
+    private void NotifyAndRender()
+    {
+        string? syncVariant = _selectedVariant == "__CLUE__" ? null : _selectedVariant;
+        _onStateChanged?.Invoke(syncVariant, new HashSet<string>(_excludedVariants, StringComparer.OrdinalIgnoreCase), _rotationAngle, _flipH, _flipV);
+        RenderView();
+    }
+
+    private void RotateRight_Click(object sender, RoutedEventArgs e) { _rotationAngle = (_rotationAngle + 90) % 360; NotifyAndRender(); }
+    private void FlipH_Click(object sender, RoutedEventArgs e) { _flipH = !_flipH; NotifyAndRender(); }
+    private void FlipV_Click(object sender, RoutedEventArgs e) { _flipV = !_flipV; NotifyAndRender(); }
     private void ResetTransform_Click(object sender, RoutedEventArgs e)
     {
         _rotationAngle = 0; _flipH = false; _flipV = false;
         _selectedVariant = null; _showLegend = false; _excludedVariants.Clear();
-        RenderView();
+        NotifyAndRender();
     }
     private void ToggleLegend_Click(object sender, RoutedEventArgs e) { _showLegend = !_showLegend; RenderView(); }
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
